@@ -12,6 +12,27 @@ Os comandos disponíveis devem ser confirmados diretamente no repositório antes
 
 Até o momento, a automação de performance foi realizada com K6.
 
+## Resultado da automação funcional
+
+Comando executado:
+
+`npm test`
+
+Resultado real:
+
+- 23 testes aprovados;
+- 0 testes reprovados;
+- tempo total: 698 ms.
+
+Cobertura registrada:
+
+- Statements: 74,11%;
+- Branches: 67,35%;
+- Functions: 66,12%;
+- Lines: 73,16%.
+
+A automação funcional foi executada com sucesso nesta rodada.
+
 ## Ferramenta utilizada
 
 - Ferramenta: Grafana K6
