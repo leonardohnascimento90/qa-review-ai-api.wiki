@@ -1,6 +1,6 @@
 # Reporte de Defeitos
 
-## BUG-001 — Endpoint de usuários expõe passwordHash
+## BUG-001 — Endpoint de usuários expõe `passwordHash`
 
 ### Status
 
@@ -13,6 +13,10 @@ S2 — Alta
 ### Endpoint
 
 `GET /api/users`
+
+### Código HTTP observado
+
+`200 OK`
 
 ### Descrição
 
