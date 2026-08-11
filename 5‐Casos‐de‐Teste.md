@@ -134,7 +134,10 @@
 - Endpoint: `GET /api/health`
 - Pré-condição: API em execução
 - Resultado esperado: serviço disponível e resposta conforme contrato
-- Resultado observado: Pendente
+- Resultado observado: Passou
+- Evidência: teste K6 `performance/health-smoke.js`
+- Execução: 5 requisições, 0% de falhas, 100% dos checks aprovados
+- Tempo p95: 10,26 ms
 
 ## CT-015 — Acessar documentação Swagger
 
@@ -148,10 +151,10 @@
 ## Resumo atual
 
 - Casos documentados: 15
-- Casos executados: 4
-- Casos aprovados: 3
+- Casos executados: 5
+- Casos aprovados: 4
 - Casos reprovados: 1
-- Casos pendentes: 11
+- Casos pendentes: 10
 - Defeitos encontrados: 1
 
 ## Observação
