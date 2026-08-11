@@ -148,15 +148,30 @@
 - Resultado observado: Passou
 - Evidência: documentação acessada em ambiente local
 
-## Resumo atual
+## Resumo da execução manual
 
 - Casos documentados: 15
-- Casos executados: 5
-- Casos aprovados: 4
-- Casos reprovados: 1
-- Casos pendentes: 10
+- Casos executados manualmente no Swagger/K6: 5
+- Casos aprovados manualmente: 4
+- Casos reprovados manualmente: 1
+- Casos pendentes de execução manual: 10
 - Defeitos encontrados: 1
+
+## Cobertura automatizada complementar
+
+Além da execução manual, o comando `npm test` foi executado com sucesso:
+
+- 23 testes automatizados aprovados;
+- 0 testes automatizados reprovados;
+- cobertura de Statements: 74,11%;
+- cobertura de Branches: 67,35%;
+- cobertura de Functions: 66,12%;
+- cobertura de Lines: 73,16%.
+
+Os testes automatizados cobrem cenários de autenticação, usuários, análises de bugs, severidades, autorização, validações e classificação de severidade.
 
 ## Observação
 
-Os resultados serão atualizados conforme cada endpoint for executado no Swagger. Nenhum resultado pendente deve ser apresentado como aprovado.
+Os casos marcados como “Pendente” ainda não foram executados manualmente no Swagger.
+
+Nenhum resultado pendente deve ser apresentado como aprovado. Os resultados automatizados são registrados separadamente da execução manual.
