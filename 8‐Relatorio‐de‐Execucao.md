@@ -11,7 +11,7 @@
 
 ## Resumo da execução
 
-Foram executados testes manuais no Swagger e um teste de performance de smoke com K6.
+Foram executados testes manuais no Swagger, testes automatizados com Mocha e um teste de performance smoke com K6.
 
 Resultados registrados:
 
@@ -20,7 +20,9 @@ Resultados registrados:
 - autorização do Swagger concluída;
 - consulta paginada de usuários executada;
 - health check aprovado;
-- exposição de `passwordHash` identificada no retorno de usuários.
+- exposição de `passwordHash` identificada no retorno de usuários;
+- 23 testes automatizados aprovados;
+- teste K6 aprovado.
 
 ## Testes manuais
 
@@ -50,7 +52,7 @@ A resposta apresentou paginação com os campos:
 
 Foi identificado que os itens retornados também incluem o campo sensível `passwordHash`.
 
-Esse comportamento está registrado como BUG-001 na página [[7-Reporte-de-Defeitos]].
+Esse comportamento está registrado como BUG-001 na página [7 — Reporte de Defeitos](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/7-Reporte-de-Defeitos).
 
 ## Teste K6 — Health Smoke
 
@@ -91,17 +93,36 @@ Esse comportamento está registrado como BUG-001 na página [[7-Reporte-de-Defei
 
 Aprovado.
 
+## Testes automatizados
+
+### Comando executado
+
+`npm test`
+
+### Resultado
+
+- testes aprovados: 23;
+- testes reprovados: 0;
+- tempo total: 698 ms.
+
+### Cobertura registrada
+
+- Statements: 74,11%;
+- Branches: 67,35%;
+- Functions: 66,12%;
+- Lines: 73,16%.
+
 ## Falhas e defeitos
 
-### BUG-001 — Exposição de passwordHash
+### BUG-001 — Exposição de `passwordHash`
 
 - endpoint: `GET /api/users`;
 - status: aberto;
 - severidade: S2 — Alta;
 - impacto: informação sensível retornada ao cliente;
-- página relacionada: [[7-Reporte-de-Defeitos]].
+- página relacionada: [7 — Reporte de Defeitos](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/7-Reporte-de-Defeitos).
 
-**Limitações da execução**
+## Limitações da execução
 
 Nesta rodada, nem todos os endpoints foram exercitados manualmente pelo Swagger.
 
@@ -109,31 +130,12 @@ Os testes automatizados cobriram autenticação, criação e consulta de anális
 
 Ainda não foram executados manualmente nesta rodada:
 
-teste K6 de carga;
-edição de severidade pelo Swagger;
-consulta de análise por ID pelo Swagger;
-cenários manuais com diferentes combinações de perfis.
+- teste K6 de carga;
+- edição de severidade pelo Swagger;
+- consulta de análise por ID pelo Swagger;
+- cenários manuais com diferentes combinações de perfis.
 
-**Testes automatizados**
-
-Comando executado:
-
-`npm test`
-
-Resultado:
-
-23 testes aprovados;
-0 testes reprovados;
-tempo total: 698 ms.
-
-Cobertura registrada:
-
-Statements: 74,11%;
-Branches: 67,35%;
-Functions: 66,12%;
-Lines: 73,16%.
-
-**Conclusão**
+## Conclusão
 
 A API respondeu corretamente aos cenários de login executados, aos testes automatizados e ao teste de smoke do health check.
 
@@ -141,8 +143,8 @@ A consulta de usuários funcionou e retornou paginação, mas apresentou exposi�
 
 A execução geral é considerada:
 
-funcionalmente parcial;
-com 23 testes automatizados aprovados;
-com smoke test de performance aprovado;
-com um defeito de segurança aberto;
-dependente da execução manual dos cenários ainda não cobertos.
+- funcionalmente parcial;
+- com 23 testes automatizados aprovados;
+- com smoke test de performance aprovado;
+- com um defeito de segurança aberto;
+- dependente da execução manual dos cenários ainda não cobertos.
