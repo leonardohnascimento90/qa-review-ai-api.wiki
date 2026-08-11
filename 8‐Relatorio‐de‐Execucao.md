@@ -101,29 +101,48 @@ Aprovado.
 - impacto: informação sensível retornada ao cliente;
 - página relacionada: [[7-Reporte-de-Defeitos]].
 
-## Limitações da execução
+**Limitações da execução**
 
-Ainda não foram executados nesta rodada:
+Nesta rodada, nem todos os endpoints foram exercitados manualmente pelo Swagger.
 
-- `POST /api/users`;
-- `POST /api/bug-reviews`;
-- `GET /api/bug-reviews`;
-- `GET /api/bug-reviews/{id}`;
-- `GET /api/severities`;
-- `POST /api/severities`;
-- `PUT /api/severities/{id}`;
-- teste K6 de carga;
-- testes com diferentes perfis de autorização.
+Os testes automatizados cobriram autenticação, criação e consulta de análises, severidades, usuários, regras de autorização, validações e classificação de severidade.
 
-## Conclusão
+Ainda não foram executados manualmente nesta rodada:
 
-A API respondeu corretamente aos cenários de login executados e ao teste de smoke do health check.
+teste K6 de carga;
+edição de severidade pelo Swagger;
+consulta de análise por ID pelo Swagger;
+cenários manuais com diferentes combinações de perfis.
+
+**Testes automatizados**
+
+Comando executado:
+
+`npm test`
+
+Resultado:
+
+23 testes aprovados;
+0 testes reprovados;
+tempo total: 698 ms.
+
+Cobertura registrada:
+
+Statements: 74,11%;
+Branches: 67,35%;
+Functions: 66,12%;
+Lines: 73,16%.
+
+**Conclusão**
+
+A API respondeu corretamente aos cenários de login executados, aos testes automatizados e ao teste de smoke do health check.
 
 A consulta de usuários funcionou e retornou paginação, mas apresentou exposição de informação sensível.
 
 A execução geral é considerada:
 
-- funcionalmente parcial;
-- com smoke test aprovado;
-- com um defeito de segurança aberto;
-- dependente da execução dos demais endpoints.
+funcionalmente parcial;
+com 23 testes automatizados aprovados;
+com smoke test de performance aprovado;
+com um defeito de segurança aberto;
+dependente da execução manual dos cenários ainda não cobertos.
