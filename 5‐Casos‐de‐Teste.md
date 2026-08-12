@@ -175,5 +175,3 @@ Os testes automatizados cobrem cenários de autenticação, usuários, análises
 ## Observação
 
 Os casos marcados como “Pendente” ainda não foram executados manualmente no Swagger.
-
-Nenhum resultado pendente deve ser apresentado como aprovado. Os resultados automatizados são registrados separadamente da execução manual.
