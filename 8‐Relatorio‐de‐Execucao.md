@@ -34,6 +34,8 @@ Resultados registrados:
 | Consultar usuários | `GET /api/users` | Passou com ressalva |
 | Acessar documentação | `GET /api/docs` | Passou |
 
+- Evidência do cadastro de usuário: [Postman — HTTP 201](https://github.com/leonardohnascimento90/qa-review-ai-api/blob/main/qa/evidence/evidence-postman-user-created.png.png)
+
 ## Resultado da consulta de usuários
 
 A requisição utilizada foi:
