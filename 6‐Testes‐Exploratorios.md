@@ -217,5 +217,3 @@ O defeito foi registrado como BUG-001 na página [[7-Reporte-de-Defeitos]].
 ## Situação atual
 
 Os charters foram definidos, mas ainda não foram executados integralmente.
-
-Somente os resultados explicitamente registrados como observados devem ser considerados evidência real.
