@@ -56,7 +56,9 @@
 - Pré-condição: token com permissão adequada
 - Dados: corpo conforme schema `CreateUserRequest`
 - Resultado esperado: usuário criado com código HTTP definido no Swagger
-- Resultado observado: Pendente
+- Resultado observado: Passou
+- Código HTTP observado: 201
+- Evidência: execução realizada no Postman
 
 ## CT-006 — Cadastro de usuário com dados inválidos
 
