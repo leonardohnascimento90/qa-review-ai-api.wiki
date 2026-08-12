@@ -204,8 +204,6 @@ As evidências podem incluir:
 - identificadores dos defeitos;
 - data e ambiente da execução.
 
-Antes de publicar qualquer evidência, remover tokens, senhas, hashes e dados pessoais.
-
 ## Situação atual
 
 Até o momento foram confirmados:
