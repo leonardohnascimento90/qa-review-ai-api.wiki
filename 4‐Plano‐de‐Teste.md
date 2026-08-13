@@ -1,188 +1,301 @@
-# Plano de Teste
+# Plano de Testes
 
-## Objetivo
+**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
 
-Definir a sequência de validação da QA Review AI API, utilizando o Swagger, a execução manual dos endpoints e as evidências reais obtidas durante os testes.
+## 1. Identificação
 
-## Escopo desta rodada
+- Projeto: QA Review AI API
+- Tipo de sistema: API REST
+- Tecnologia principal: Node.js e Express
+- Ambiente principal: local
+- Base da API: http://localhost:3000
+- Documentação da API: http://localhost:3000/api/docs
+- Responsável pelos testes: Leonardo Nascimento
+- Escopo: API REST
+- Front-end: fora do escopo desta entrega
 
-Serão validados os seguintes endpoints:
+## 2. Objetivo
 
-- `POST /api/auth/login`;
-- `POST /api/users`;
-- `GET /api/users`;
-- `POST /api/bug-reviews`;
-- `GET /api/bug-reviews`;
-- `GET /api/bug-reviews/{id}`;
-- `GET /api/severities`;
-- `POST /api/severities`;
-- `PUT /api/severities/{id}`;
-- `GET /api/health`;
-- `GET /api/docs`.
+Definir a abordagem, o escopo, os recursos e os critérios utilizados para verificar a qualidade da QA Review AI API.
 
-## Ambiente
+O plano orienta a execução de testes manuais, automatizados, exploratórios e de performance, mantendo rastreabilidade entre requisitos, casos de teste, resultados, evidências e defeitos.
 
-- aplicação executada localmente;
-- endereço base observado: `http://localhost:3000`;
-- prefixo da API: `/api`;
-- documentação: `http://localhost:3000/api/docs`;
-- execução dos testes pelo Swagger UI;
-- usuário de teste criado na própria aplicação.
+## 3. Escopo do produto
 
-Credenciais não serão registradas nesta documentação.
+A API oferece funcionalidades para:
 
-## Ordem de execução
+- autenticação de usuários;
+- autorização por perfil;
+- cadastro de usuários;
+- consulta paginada de usuários;
+- criação de análises de relatos de bugs;
+- consulta de análises de bugs;
+- consulta de análise por identificador;
+- consulta de critérios de severidade;
+- cadastro de critérios de severidade;
+- edição de critérios de severidade;
+- health check;
+- documentação Swagger.
 
-### Etapa 1 — Health check
+## 4. Fora do escopo
 
-Executar `GET /api/health` para confirmar que a API está disponível.
+Não fazem parte deste plano:
 
-### Etapa 2 — Login
+- testes do front-end;
+- integração com Jira;
+- integração com Azure DevOps;
+- persistência em banco de dados externo;
+- testes de produção;
+- validação de provedores externos de inteligência artificial em ambiente produtivo.
 
-Executar `POST /api/auth/login` com credenciais de teste.
+## 5. Referências
 
-Validar:
+- Requisitos e regras de negócio definidos para a QA Review AI API;
+- Contrato da API documentado no Swagger;
+- Código-fonte e testes automatizados do projeto;
+- Coleção Postman versionada no repositório;
+- ISO/IEC/IEEE 29119-3:2021 — Test Documentation.
 
-- código HTTP;
-- presença do token;
-- estrutura do objeto `user`;
-- valor do perfil retornado.
+## 6. Estratégia de testes
 
-### Etapa 3 — Autorização
+A estratégia combina diferentes abordagens para avaliar o comportamento funcional, técnico e operacional da API.
 
-Utilizar o token retornado no botão **Authorize** do Swagger.
+### 6.1 Testes manuais
 
-Validar o acesso às rotas protegidas.
+Serão executados pelo Swagger UI e pelo Postman.
 
-### Etapa 4 — Usuários
+O objetivo é verificar:
 
-Executar:
-
-- `GET /api/users`;
-- `POST /api/users`.
-
-Validar:
-
-- paginação;
-- campos retornados;
-- criação de usuário;
 - códigos HTTP;
-- ausência de informações sensíveis.
+- autenticação;
+- autorização;
+- validação de dados;
+- estrutura das respostas;
+- mensagens de erro;
+- paginação;
+- consistência dos dados;
+- exposição indevida de informações sensíveis.
 
-O defeito de exposição de `passwordHash` já foi registrado em [[7-Reporte-de-Defeitos]].
+### 6.2 Testes automatizados
 
-### Etapa 5 — Análises de bugs
+Os testes automatizados existentes utilizam:
 
-Executar:
+- Mocha para execução;
+- Chai para asserções;
+- Supertest para requisições HTTP;
+- NYC para cobertura de código.
 
-- `POST /api/bug-reviews`;
-- `GET /api/bug-reviews`;
-- `GET /api/bug-reviews/{id}`.
+Comando principal:
 
-Validar:
+npm test
 
-- campos obrigatórios;
-- resposta de análise;
-- identificação da análise;
-- consulta por ID;
-- comportamento para ID inexistente;
-- mensagens de erro.
+### 6.3 Testes exploratórios
 
-### Etapa 6 — Severidades
+Os testes exploratórios serão registrados em relatórios de sessão.
 
-Executar:
+Cada sessão deverá possuir:
 
-- `GET /api/severities`;
-- `POST /api/severities`;
-- `PUT /api/severities/{id}`.
+- data e hora;
+- testador;
+- módulo avaliado;
+- objetivo ou Test Charter;
+- heurística utilizada, quando aplicável;
+- duração;
+- informações observadas;
+- riscos identificados;
+- defeitos encontrados;
+- perguntas geradas durante a exploração.
 
-Validar:
+Os relatórios de sessão serão **inspirados no artigo de John Bach sobre Session-Based Test Management (2001)**.
 
-- consulta das severidades;
-- cadastro;
-- edição;
-- campos obrigatórios;
-- identificador inexistente;
-- códigos HTTP.
+### 6.4 Testes de performance
 
-### Etapa 7 — Documentação
+Será utilizado o Grafana K6 para testes de performance.
 
-Acessar `GET /api/docs` e comparar as rotas documentadas com as respostas reais observadas durante os testes.
+O primeiro cenário implementado é um smoke test do endpoint:
 
-## Casos de teste prioritários
+GET /api/health
 
-| ID | Cenário | Resultado esperado |
-|---|---|---|
-| CT-001 | Login com credenciais válidas | HTTP 200 e token retornado |
-| CT-002 | Login com credenciais inválidas | HTTP 401 |
-| CT-003 | Consulta sem token | Acesso rejeitado |
-| CT-004 | Consulta de usuários autenticada | HTTP 200 e resposta paginada |
-| CT-005 | Cadastro de usuário | Resultado conforme contrato |
-| CT-006 | Criação de análise de bug | Resultado conforme contrato |
-| CT-007 | Consulta de análise por ID | Análise encontrada ou erro documentado |
-| CT-008 | Consulta de severidades | Lista retornada |
-| CT-009 | Health check | Serviço disponível |
-| CT-010 | Exposição de informação sensível | Defeito registrado |
+O teste verifica:
 
-## Evidências
+- resposta HTTP 200;
+- presença de conteúdo;
+- taxa de falha inferior a 1%;
+- p95 de duração inferior a 1000 ms.
 
-Para cada execução, registrar:
+### 6.5 Testes de segurança
 
-- endpoint;
-- método HTTP;
-- data;
-- código de resposta;
-- resultado obtido;
-- resultado esperado;
-- observações;
-- identificação do defeito, quando aplicável.
+Serão observados principalmente:
 
-As evidências devem ser sanitizadas.
+- proteção de rotas;
+- exigência de token JWT;
+- permissões por perfil;
+- rejeição de credenciais inválidas;
+- ausência de dados sensíveis nas respostas;
+- exposição indevida de passwordHash.
 
-Não registrar:
+## 7. Níveis de teste
 
-- senhas;
-- tokens;
-- passwordHash;
-- chaves de API;
-- dados pessoais desnecessários.
+Serão considerados os seguintes níveis:
 
-## Critérios de aprovação
+### 7.1 Testes unitários
 
-Um caso será considerado aprovado quando:
+Avaliam funções e serviços isoladamente.
 
-- a requisição puder ser executada;
-- o código HTTP estiver de acordo com o contrato;
-- a estrutura da resposta estiver correta;
-- os dados retornados forem adequados;
-- não houver exposição indevida de informações.
+### 7.2 Testes de integração
 
-## Critérios de reprovação
+Avaliam a interação entre rotas, controladores, serviços, validadores e repositórios.
 
-Um caso será considerado reprovado quando:
+### 7.3 Testes de API
 
-- ocorrer erro inesperado;
-- o código HTTP estiver incorreto;
-- faltar campo obrigatório na resposta;
-- a resposta estiver diferente do Swagger;
-- houver acesso sem autorização;
-- houver exposição de informação sensível.
+Avaliam os endpoints por meio de requisições HTTP e validação das respostas.
 
-## Situação atual
+### 7.4 Testes de sistema
 
-Até o momento foram executados:
+Avaliam o comportamento da API como um conjunto, considerando autenticação, regras de negócio, respostas e permissões.
 
-- login válido;
-- login com credenciais inválidas;
-- autorização do Swagger;
-- consulta paginada de usuários.
+## 8. Tipos de teste
 
-Resultados confirmados:
+Serão utilizados:
 
-- login válido retornou HTTP 200;
-- login inválido retornou HTTP 401;
-- consulta de usuários retornou HTTP 200;
-- consulta de usuários retornou paginação;
-- consulta de usuários expôs `passwordHash`.
+- testes positivos;
+- testes negativos;
+- testes de validação;
+- testes de autorização;
+- testes de regressão;
+- testes exploratórios;
+- testes de smoke;
+- testes de performance;
+- testes de segurança relacionados à exposição de dados.
 
-Os demais casos ainda estão pendentes de execução.
+## 9. Ferramentas
+
+- Swagger UI;
+- Postman;
+- Mocha;
+- Chai;
+- Supertest;
+- NYC;
+- Grafana K6;
+- GitHub Actions;
+- GitHub Issues;
+- GitHub Projects;
+- GitHub Wiki.
+
+## 10. Ambiente de teste
+
+- Sistema operacional: Windows;
+- execução local;
+- API executada na porta 3000;
+- documentação acessada pelo Swagger UI;
+- dados mantidos em memória;
+- autenticação realizada com JWT;
+- IA executada preferencialmente em modo mock para permitir resultados previsíveis.
+
+## 11. Dados e perfis de teste
+
+Os testes utilizam os perfis existentes na aplicação:
+
+- Administrador;
+- Analista de QA.
+
+Os dados de teste devem ser fictícios ou próprios do ambiente local.
+
+Tokens, senhas, passwordHash e quaisquer outros dados sensíveis não devem ser publicados nas evidências ou na documentação do repositório.
+
+## 12. Critérios de entrada
+
+A execução dos testes poderá começar quando:
+
+- a API estiver iniciada;
+- o endpoint de health check estiver disponível;
+- o Swagger estiver acessível;
+- as credenciais de teste estiverem disponíveis;
+- os casos de teste estiverem definidos;
+- o ambiente estiver preparado;
+- as ferramentas necessárias estiverem instaladas.
+
+## 13. Critérios de saída
+
+A rodada de testes poderá ser encerrada quando:
+
+- os casos planejados forem executados ou formalmente marcados como pendentes;
+- os resultados forem registrados;
+- os defeitos forem documentados;
+- as evidências relevantes forem armazenadas de forma sanitizada;
+- os testes automatizados forem executados;
+- os resultados de performance forem registrados;
+- as limitações da rodada forem descritas.
+
+## 14. Riscos
+
+### Risco 1 — Exposição de informações sensíveis
+
+O retorno de passwordHash na consulta de usuários representa risco de segurança e deve ser acompanhado como defeito.
+
+### Risco 2 — Dados armazenados em memória
+
+Os dados podem ser perdidos quando a API é reiniciada, afetando a repetição de alguns cenários.
+
+### Risco 3 — Dependência de serviço externo de IA
+
+O modo real da IA pode depender de chave e disponibilidade de provedor externo.
+
+### Risco 4 — Execução parcial dos endpoints
+
+Enquanto todos os endpoints não forem executados manualmente, a cobertura funcional permanecerá parcial.
+
+## 15. Rastreabilidade
+
+A rastreabilidade será mantida por meio da relação entre:
+
+- requisitos;
+- endpoints;
+- casos de teste;
+- resultados de execução;
+- evidências;
+- defeitos;
+- Issues;
+- cards do GitHub Project.
+
+Exemplo:
+
+RF-004 — Gerenciamento de usuários  
+CT-003 — Consulta de usuários autenticada  
+BUG-001 — Exposição de passwordHash
+
+## 16. Situação atual
+
+Até o momento, foram registrados:
+
+- 23 testes automatizados aprovados;
+- cobertura de Statements de 74,11%;
+- cobertura de Branches de 67,35%;
+- cobertura de Functions de 66,12%;
+- cobertura de Lines de 73,16%;
+- smoke test K6 aprovado;
+- validações manuais realizadas no Swagger e no Postman;
+- BUG-001 aberto para exposição de passwordHash.
+
+Ainda existem cenários manuais pendentes, incluindo:
+
+- cadastro de severidade;
+- edição de severidade;
+- validações adicionais de análises;
+- cenários com diferentes perfis;
+- teste K6 de carga.
+
+## 17. Organização do acompanhamento
+
+O andamento dos testes será controlado no GitHub Project, utilizando os status:
+
+- A fazer;
+- Em execução;
+- Em debug;
+- Concluído.
+
+Um caso somente deve ser movido para Concluído quando houver resultado registrado e evidência suficiente para justificar a situação.
+
+## 18. Observação
+
+Este plano foi adaptado ao escopo real da QA Review AI API e poderá ser atualizado conforme novos cenários forem executados, novos riscos forem identificados ou requisitos forem alterados.
