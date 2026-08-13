@@ -110,7 +110,7 @@ Cada item retornado possui informações de usuário, como:
 - `createdAt`;
 - `updatedAt`.
 
-Foi identificado um defeito porque a resposta também retornou `passwordHash`. Esse comportamento está documentado na página [[7-Reporte-de-Defeitos]].
+Foi identificado um defeito porque a resposta também retornou `passwordHash`. Esse comportamento está documentado na página [[7-Reporte-de-Defeitos]](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/7%E2%80%90Reporte%E2%80%90de%E2%80%90Defeitos).
 
 ## Schemas observados no Swagger
 
