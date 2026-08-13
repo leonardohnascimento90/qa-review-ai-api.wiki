@@ -79,15 +79,16 @@ Esses indicadores representam a baseline atual do projeto.
 
 ## Documentação
 
-- [[1-Requisitos-e-Regras-de-Negocio]]
-- [[2-Arquitetura-e-Contrato-da-API]]
-- [[3-Estrategia-de-Teste]]
-- [[4-Plano-de-Teste]]
-- [[5-Casos-de-Teste]]
-- [[6-Testes-Exploratorios]]
-- [[7-Reporte-de-Defeitos]]
-- [[8-Relatorio-de-Execucao]]
-- [[9-Automacao-e-Performance]]
+## Documentação
+
+- [Requisitos e Regras de Negócio](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/1-Requisitos-e-Regras-de-Negocio)
+- [Arquitetura e Contrato da API](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2-Arquitetura-e-Contrato-da-API)
+- [Plano de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/4-Plano-de-Teste)
+- [Casos de Teste](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/5-Casos-de-Teste)
+- [Testes Exploratórios](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/6-Testes-Exploratorios)
+- [Reporte de Defeitos](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/7-Reporte-de-Defeitos)
+- [Relatório de Execução](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/8-Relatorio-de-Execucao)
+- [Automação e Performance](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/9-Automacao-e-Performance)
 
 ## Links
 
