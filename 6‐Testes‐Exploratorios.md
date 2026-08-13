@@ -1,99 +1,211 @@
-# Reporte de Defeitos
+# Relatórios de Sessão Exploratória
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation e em práticas de gestão de defeitos.**
+**Inspirado no artigo de John Bach sobre Session-Based Test Management (2001).**
 
-## BUG-001 — Endpoint de usuários expõe passwordHash
+## 1. Objetivo
 
-### Identificação
+Registrar sessões de testes exploratórios realizadas na QA Review AI API.
 
-- ID: BUG-001
-- Título: Endpoint de usuários expõe o campo sensível `passwordHash`
+Os relatórios devem documentar:
+
+- objetivo da sessão;
+- funcionalidade explorada;
+- Test Charter;
+- heurística utilizada;
+- duração;
+- informações observadas;
+- riscos;
+- defeitos;
+- perguntas levantadas;
+- evidências.
+
+Nenhuma sessão será considerada executada sem registro real de data, horário, duração e resultado.
+
+## 2. Convenções
+
+As observações das sessões utilizam:
+
+- `(I)` Informação observada;
+- `(R)` Risco identificado;
+- `(D)` Defeito encontrado;
+- `(P)` Pergunta gerada durante a exploração.
+
+## 3. Sessões planejadas
+
+### Sessão EXP-001 — Autenticação e autorização
+
+#### Identificação
+
+- ID: EXP-001
 - Testador: Leonardo Nascimento
-- Data e hora da identificação: 10 de agosto de 2026 — horário da execução a registrar
-- Status: Aberto
-- Ambiente: Local
-- Versão ou referência do software: branch `main`
-- Endpoint: `GET /api/users`
-- Caso de teste relacionado: `CT-USER-001 — Consulta de usuários autenticada`
+- Módulo: Autenticação e autorização
+- Status: Planejada
+- Data e hora de início: A registrar
+- Duração: A registrar
 
-### Pré-condições
+#### Test Charter
 
-- API em execução;
-- usuário administrador disponível;
-- autenticação realizada com sucesso;
-- token JWT válido;
-- acesso ao Swagger UI ou Postman.
+Explorar os fluxos de autenticação e autorização da API, observando o comportamento com credenciais válidas, credenciais inválidas, token válido, token ausente e perfis diferentes.
 
-### Passos para reproduzir
+#### Objetivo
 
-1. Executar `POST /api/auth/login` com credenciais válidas de administrador.
-2. Autorizar o Swagger ou o Postman com o token recebido.
-3. Executar `GET /api/users`.
-4. Informar `page=1` e `limit=10`, quando aplicável.
-5. Verificar os campos retornados dentro de `items`.
+Verificar se a API protege corretamente as rotas e diferencia autenticação de autorização.
 
-### Resultado esperado
+#### Heurística
 
-A resposta deve apresentar somente os dados necessários para a consulta dos usuários, como:
+- Error Guessing;
+- análise de estados;
+- abordagem contrária à regra esperada.
 
-- `id`;
-- `name`;
-- `email`;
-- `role`;
-- `createdAt`;
-- `updatedAt`.
+#### Escopo explorado
 
-O campo `passwordHash` não deve ser retornado ao cliente da API.
+- `POST /api/auth/login`;
+- autorização no Swagger;
+- acesso a rotas protegidas;
+- token ausente;
+- token inválido;
+- perfis administrador e analista.
 
-### Resultado atual
+#### Notas
 
-A requisição retorna HTTP 200 e apresenta usuários dentro de uma resposta paginada.
+- `(I) A registrar durante a execução.`
+- `(R) A registrar durante a execução.`
+- `(P) A registrar durante a execução.`
 
-Entretanto, cada item também contém o campo sensível `passwordHash`.
+#### Defeitos
 
-### Evidência
+Nenhum defeito será registrado nesta sessão antes da execução real.
 
-A evidência foi obtida durante a execução manual de `GET /api/users` no Swagger UI e no Postman.
+#### Evidências
 
-A evidência pública deve estar sanitizada e não pode apresentar:
+A registrar após a execução, sem publicar tokens ou senhas.
 
-- token JWT;
-- senha;
-- hash completo;
-- dados pessoais desnecessários.
+---
 
-Referência da evidência:
+### Sessão EXP-002 — Consulta e cadastro de usuários
 
-[Consulta de usuários — evidência sanitizada](https://github.com/leonardohnascimento90/qa-review-ai-api/tree/main/qa/evidence)
+#### Identificação
 
-### Impacto
+- ID: EXP-002
+- Testador: Leonardo Nascimento
+- Módulo: Usuários
+- Status: Parcialmente explorada
+- Data e hora de início: A registrar
+- Duração: A registrar
 
-A exposição do `passwordHash` aumenta o risco de vazamento de informações relacionadas às credenciais dos usuários.
+#### Test Charter
 
-Mesmo sendo um valor criptografado, esse campo não é necessário para o consumidor da API e deve permanecer restrito ao processamento interno do servidor.
+Explorar o cadastro e a consulta de usuários, observando validações, permissões, paginação e exposição de informações sensíveis.
 
-### Severidade
+#### Objetivo
 
-S2 — Alta
+Verificar se os dados retornados pela API são adequados ao consumo do cliente e se informações sensíveis são protegidas.
 
-Justificativa: o defeito expõe uma informação sensível em uma resposta HTTP, gerando risco de segurança e violando o princípio de minimização de dados retornados.
+#### Heurística
 
-### Prioridade
+- Error Guessing;
+- análise de dados sensíveis;
+- análise de limites e variações de entrada.
 
-Alta
+#### Escopo explorado
 
-Justificativa: o defeito deve ser analisado e corrigido antes de uma eventual disponibilização pública ou utilização produtiva da API.
+- `POST /api/users`;
+- `GET /api/users`;
+- paginação;
+- perfis de usuário;
+- campos retornados na resposta.
 
-### Rastreabilidade
+#### Notas
 
-- Requisito relacionado: RF-004 — Gerenciamento de usuários;
-- Regra relacionada: dados sensíveis não devem ser expostos nas respostas;
-- Caso de teste: CT-USER-001;
-- Wiki relacionada: Plano de Testes;
-- Projeto relacionado: QA Review AI — Plano de Testes.
+- `(I) A consulta de usuários retornou HTTP 200 e estrutura paginada com os campos page, limit, total e items.`
+- `(I) Foi observado que os itens retornados incluem o campo passwordHash.`
+- `(R) A exposição de passwordHash representa risco de segurança.`
+- `(D) O comportamento foi registrado como BUG-001.`
+- `(P) A resposta deveria retornar somente os campos necessários para consulta?`
 
-### Observações
+#### Defeitos
 
-O defeito permanece aberto para acompanhamento.
+- BUG-001 — Endpoint de usuários expõe `passwordHash`;
+- severidade: S2 — Alta;
+- status: Aberto.
 
-A correção não faz parte desta rodada de documentação. Após eventual correção, o caso de teste deverá ser executado novamente para confirmar que o campo `passwordHash` não é mais retornado.
+#### Evidências
+
+Evidência registrada de forma sanitizada no repositório. Nenhum hash, token ou senha deve ser publicado.
+
+---
+
+### Sessão EXP-003 — Criação e consulta de análises de bugs
+
+#### Identificação
+
+- ID: EXP-003
+- Testador: Leonardo Nascimento
+- Módulo: Análises de bugs
+- Status: Planejada
+- Data e hora de início: A registrar
+- Duração: A registrar
+
+#### Test Charter
+
+Explorar a criação e a consulta de análises de relatos de bugs, variando as informações de impacto, abrangência, risco e dados obrigatórios.
+
+#### Objetivo
+
+Verificar se a API valida os dados recebidos e se a severidade sugerida é coerente com os critérios cadastrados.
+
+#### Heurística
+
+- Error Guessing;
+- análise de valores extremos;
+- análise de dados ausentes;
+- abordagem baseada em risco.
+
+#### Escopo a explorar
+
+- `POST /api/bug-reviews`;
+- `GET /api/bug-reviews`;
+- `GET /api/bug-reviews/{id}`;
+- descrição vazia;
+- campos obrigatórios ausentes;
+- identificador inexistente;
+- combinação de perda de dados e bloqueio de função essencial;
+- combinação de risco financeiro ou de segurança.
+
+#### Notas
+
+- `(I) A registrar durante a execução.`
+- `(R) A registrar durante a execução.`
+- `(P) A registrar durante a execução.`
+
+#### Defeitos
+
+Nenhum defeito será registrado nesta sessão antes da execução real.
+
+#### Evidências
+
+A registrar após a execução, sem publicar tokens ou informações sensíveis.
+
+---
+
+## 4. Registro de execução das sessões
+
+As sessões planejadas serão atualizadas após a execução manual.
+
+Para cada sessão, deverão ser registrados:
+
+- data e hora reais;
+- duração real;
+- funcionalidades exploradas;
+- informações observadas;
+- riscos identificados;
+- defeitos encontrados;
+- perguntas levantadas;
+- evidências;
+- conclusão da sessão.
+
+## 5. Observação
+
+Os itens marcados como planejados não representam testes executados.
+
+Os resultados somente serão preenchidos após a exploração real no Swagger UI ou Postman.
