@@ -11,13 +11,56 @@
 
 ## CT-001 — Login com credenciais válidas
 
-- Prioridade: P0
+**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+
+### Identificação
+
+- ID: CT-001
+- Título: Validar login com credenciais válidas
+- Prioridade: P0 — Crítica
+- Rastreabilidade: RF-001 — Autenticação
 - Endpoint: `POST /api/auth/login`
-- Pré-condição: usuário de teste existente
-- Dados: e-mail e senha válidos
-- Resultado esperado: HTTP 200, token retornado e objeto `user` preenchido
-- Resultado observado: Passou
-- Evidência: execução realizada no Swagger
+
+### Pré-condições
+
+- API em execução;
+- usuário de teste cadastrado;
+- credenciais válidas disponíveis;
+- acesso ao Swagger ou Postman.
+
+### Dados de teste
+
+- e-mail: credencial válida do ambiente local;
+- senha: credencial válida do ambiente local.
+
+### Passos
+
+| Passo | Ação | Resultado esperado |
+|---|---|---|
+| 1 | Acessar a documentação Swagger ou a coleção Postman | A ferramenta deve estar disponível para envio da requisição |
+| 2 | Informar um e-mail válido | O campo deve aceitar o e-mail informado |
+| 3 | Informar uma senha válida | O campo deve aceitar a senha informada |
+| 4 | Enviar `POST /api/auth/login` | A API deve processar a solicitação |
+| 5 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 200 |
+| 6 | Verificar o corpo da resposta | A resposta deve conter um token JWT e os dados do usuário autenticado |
+| 7 | Verificar os dados retornados | A senha não deve ser retornada na resposta |
+
+### Pós-condições
+
+- token JWT disponível para autorizar as rotas protegidas;
+- sessão de teste registrada na ferramenta utilizada;
+- nenhuma senha deve ser armazenada na evidência.
+
+### Resultado da execução
+
+- Resultado: Passou
+- Código HTTP observado: 200
+- Ferramenta: Swagger UI e Postman
+- Evidência: execução realizada no ambiente local
+
+### Observações
+
+O token utilizado na execução não deve ser publicado na Wiki, no repositório ou em evidências públicas.
 
 ## CT-002 — Login com credenciais inválidas
 
