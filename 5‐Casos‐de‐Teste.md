@@ -91,7 +91,7 @@ Um caso somente será considerado concluído quando:
 
 ## 6. Autenticação
 
-## CT-AUTH-001 — Login com credenciais válidas
+### CT-AUTH-001 — Login com credenciais válidas
 
 **Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
 
