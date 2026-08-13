@@ -201,8 +201,6 @@ Os testes utilizam os perfis existentes na aplicação:
 
 Os dados de teste devem ser fictícios ou próprios do ambiente local.
 
-Tokens, senhas, passwordHash e quaisquer outros dados sensíveis não devem ser publicados nas evidências ou na documentação do repositório.
-
 ## 12. Critérios de entrada
 
 A execução dos testes poderá começar quando:
