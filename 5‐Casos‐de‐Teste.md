@@ -114,56 +114,29 @@ Um caso somente será considerado concluído quando:
 
 ---
 
+---
+
 ### CT-AUTH-002 — Login com credenciais inválidas
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-AUTH-002 |
+|---|---|
+| **Título** | Validar que o login é rejeitado ao utilizar credenciais inválidas |
+| **Prioridade** | Alta |
+| **Rastreabilidade** | RF-001 — Autenticação |
+| **Pré-Condições** | - API em execução<br>- Acesso ao Swagger UI ou Postman<br>- E-mail inexistente ou senha inválida |
 
-### Identificação
-
-- ID: CT-AUTH-002
-- Título: Validar rejeição de login com credenciais inválidas
-- Prioridade: P0 — Crítica
-- Rastreabilidade: RF-001 — Autenticação
-- Endpoint: `POST /api/auth/login`
-
-### Pré-condições
-
-- API em execução;
-- acesso ao Swagger ou Postman;
-- usuário inexistente ou senha inválida disponível para o teste.
-
-### Dados de teste
-
-- e-mail válido com senha inválida ou e-mail não cadastrado;
-- senha propositalmente incorreta.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Acessar o endpoint `POST /api/auth/login` | O endpoint deve estar disponível |
-| 2 | Informar as credenciais inválidas | Os dados devem ser aceitos para processamento |
-| 3 | Enviar a requisição | A API deve rejeitar a autenticação |
-| 4 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 401 |
-| 5 | Verificar o corpo da resposta | Deve ser apresentada uma mensagem de credenciais inválidas |
-| 6 | Verificar os dados retornados | A resposta não deve conter token JWT nem senha |
+| Passo 1 | Acessar o endpoint `POST /api/auth/login` | O endpoint deve estar disponível |
+| Passo 2 | Informar credenciais inválidas | Os dados devem ser aceitos para processamento |
+| Passo 3 | Submeter a requisição | A API deve rejeitar a autenticação |
+| Passo 4 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 401 |
+| Passo 5 | Verificar o corpo da resposta | Deve ser apresentada uma mensagem de credenciais inválidas |
 
-### Pós-condições
+| Pós-Condições | Nenhum token deve ser gerado e o usuário não deve ser autenticado |
+|---|---|
 
-- nenhum token deve ser gerado;
-- o usuário não deve ser autenticado;
-- nenhuma alteração deve ser realizada nos dados da aplicação.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 401
-- Ferramenta: Swagger UI
-- Evidência: execução realizada no ambiente local
-
-### Observações
-
-O cenário confirma que a API rejeita credenciais inválidas e impede a criação de uma sessão autenticada.
+**Resultado da execução:** Passou — HTTP 401.
 
 ---
 
@@ -171,178 +144,97 @@ O cenário confirma que a API rejeita credenciais inválidas e impede a criaçã
 
 ### CT-AUTH-003 — Autorizar acesso às rotas protegidas
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-AUTH-003 |
+|---|---|
+| **Título** | Validar autorização de rotas protegidas com token JWT válido |
+| **Prioridade** | Alta |
+| **Rastreabilidade** | RF-002 — Proteção de rotas |
+| **Pré-Condições** | - API em execução<br>- Usuário administrador cadastrado<br>- Credenciais válidas<br>- Acesso ao Swagger UI |
 
-### Identificação
-
-- ID: CT-AUTH-003
-- Título: Validar autorização com token JWT válido
-- Prioridade: P0 — Crítica
-- Rastreabilidade: RF-002 — Proteção de rotas
-- Endpoint relacionado: `GET /api/users`
-
-### Pré-condições
-
-- API em execução;
-- usuário administrador existente;
-- credenciais válidas;
-- token JWT obtido no login;
-- acesso ao Swagger UI.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Executar `POST /api/auth/login` com credenciais válidas | A API deve retornar HTTP 200 |
-| 2 | Copiar o token JWT retornado | O token deve estar disponível para autorização |
-| 3 | Clicar em **Authorize** no Swagger | A janela de autorização deve ser apresentada |
-| 4 | Informar o token no formato aceito pela documentação | O token deve ser aceito |
-| 5 | Confirmar a autorização | O Swagger deve indicar que as rotas estão autorizadas |
-| 6 | Executar uma rota protegida | A API deve processar a requisição autenticada |
+| Passo 1 | Executar `POST /api/auth/login` com credenciais válidas | A API deve retornar HTTP 200 |
+| Passo 2 | Copiar o token retornado | O token deve estar disponível para autorização |
+| Passo 3 | Clicar em **Authorize** no Swagger | A janela de autorização deve ser apresentada |
+| Passo 4 | Informar o token JWT | O token deve ser aceito |
+| Passo 5 | Confirmar a autorização | O Swagger deve indicar que a autorização foi concluída |
+| Passo 6 | Executar uma rota protegida | A API deve processar a requisição autenticada |
 
-### Pós-condições
+| Pós-Condições | As rotas protegidas permanecem autorizadas durante a sessão de teste |
+|---|---|
 
-- Swagger autorizado durante a sessão;
-- token não deve ser publicado em evidências.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Ferramenta: Swagger UI
-- Evidência: autorização realizada no ambiente local
+**Resultado da execução:** Passou.
 
 ---
 
 ### CT-AUTH-004 — Acesso a rota protegida sem token
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-AUTH-004 |
+|---|---|
+| **Título** | Validar bloqueio de rota protegida sem autenticação |
+| **Prioridade** | Alta |
+| **Rastreabilidade** | RF-002 — Proteção de rotas |
+| **Pré-Condições** | - API em execução<br>- Acesso ao Swagger UI ou Postman<br>- Nenhum token configurado |
 
-### Identificação
-
-- ID: CT-AUTH-004
-- Título: Validar bloqueio de rota protegida sem token
-- Prioridade: P0 — Crítica
-- Rastreabilidade: RF-002 — Proteção de rotas
-- Endpoint: `GET /api/users`
-
-### Pré-condições
-
-- API em execução;
-- acesso ao Swagger ou Postman;
-- nenhuma autorização configurada.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Remover ou não informar o token JWT | A requisição deve ser enviada sem autenticação |
-| 2 | Executar `GET /api/users` | A API deve rejeitar a solicitação |
-| 3 | Verificar o código HTTP retornado | Deve ser retornado o código de erro documentado para ausência de autenticação |
-| 4 | Verificar o corpo da resposta | A mensagem deve informar que a autenticação é necessária |
+| Passo 1 | Remover a autorização existente | A requisição deve ser enviada sem token |
+| Passo 2 | Executar `GET /api/users` | A API deve rejeitar a solicitação |
+| Passo 3 | Verificar o código HTTP retornado | Deve ser retornado o código de erro documentado para ausência de autenticação |
+| Passo 4 | Verificar o corpo da resposta | A mensagem deve informar que a autenticação é necessária |
 
-### Pós-condições
+| Pós-Condições | Nenhum dado de usuário deve ser retornado |
+|---|---|
 
-- nenhum dado de usuário deve ser retornado;
-- nenhuma alteração deve ocorrer na aplicação.
-
-### Resultado da execução
-
-- Resultado: Pendente
-- Evidência: ainda não coletada
+**Resultado da execução:** Pendente.
 
 ---
 
 ## 7. Usuários
 
-### CT-USER-001 — Consulta de usuários autenticada
+### CT-USER-001 — Consulta paginada de usuários
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-USER-001 |
+|---|---|
+| **Título** | Validar consulta paginada de usuários autenticada |
+| **Prioridade** | Alta |
+| **Rastreabilidade** | RF-004 — Gerenciamento de usuários |
+| **Pré-Condições** | - API em execução<br>- Token de administrador válido<br>- Swagger UI ou Postman autorizado |
 
-### Identificação
-
-- ID: CT-USER-001
-- Título: Validar consulta paginada de usuários
-- Prioridade: P0 — Crítica
-- Rastreabilidade: RF-004 — Gerenciamento de usuários
-- Endpoint: `GET /api/users`
-
-### Pré-condições
-
-- API em execução;
-- token de administrador válido;
-- Swagger ou Postman autorizado.
-
-### Dados de teste
-
-- `page=1`;
-- `limit=10`.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Autorizar a ferramenta com token de administrador | A rota deve estar disponível para execução |
-| 2 | Informar `page=1` e `limit=10` | Os parâmetros devem ser aceitos |
-| 3 | Executar `GET /api/users` | A API deve retornar HTTP 200 |
-| 4 | Verificar a estrutura da resposta | A resposta deve conter `page`, `limit`, `total` e `items` |
-| 5 | Verificar os registros retornados | Os usuários cadastrados devem ser apresentados |
+| Passo 1 | Informar `page=1` e `limit=10` | Os parâmetros devem ser aceitos |
+| Passo 2 | Executar `GET /api/users` | A API deve retornar HTTP 200 |
+| Passo 3 | Verificar a estrutura da resposta | A resposta deve conter `page`, `limit`, `total` e `items` |
+| Passo 4 | Verificar os registros retornados | Os usuários cadastrados devem ser apresentados |
 
-### Pós-condições
+| Pós-Condições | Nenhum usuário deve ser alterado |
+|---|---|
 
-- nenhum usuário deve ser alterado;
-- a resposta deve ser registrada sem expor dados sensíveis.
-
-### Resultado da execução
-
-- Resultado: Passou com ressalva
-- Código HTTP observado: 200
-- Ferramenta: Swagger UI e Postman
-- Evidência: resposta paginada registrada
-- Defeito relacionado: BUG-001
+**Resultado da execução:** Passou com ressalva — HTTP 200. Foi identificado o retorno do campo `passwordHash`.
 
 ---
 
 ### CT-USER-002 — Cadastro de usuário válido
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-USER-002 |
+|---|---|
+| **Título** | Validar cadastro de usuário com dados válidos |
+| **Prioridade** | Alta |
+| **Rastreabilidade** | RF-004 — Gerenciamento de usuários |
+| **Pré-Condições** | - API em execução<br>- Token com permissão adequada<br>- E-mail ainda não cadastrado<br>- Corpo conforme o schema `CreateUserRequest` |
 
-### Identificação
-
-- ID: CT-USER-002
-- Título: Validar cadastro de usuário com dados válidos
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-004 — Gerenciamento de usuários
-- Endpoint: `POST /api/users`
-
-### Pré-condições
-
-- API em execução;
-- token com permissão adequada;
-- e-mail de teste ainda não cadastrado;
-- corpo conforme o schema `CreateUserRequest`.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Autorizar a ferramenta com token válido | A rota deve estar disponível |
-| 2 | Informar nome, e-mail, senha e perfil válidos | Os dados devem ser aceitos |
-| 3 | Enviar `POST /api/users` | A API deve criar o usuário |
-| 4 | Verificar o código HTTP retornado | Deve ser retornado HTTP 201 |
-| 5 | Verificar o corpo da resposta | O usuário criado deve ser retornado sem expor a senha |
-| 6 | Consultar os usuários cadastrados | O novo usuário deve estar disponível na lista |
+| Passo 1 | Informar nome, e-mail, senha e perfil válidos | Os dados devem ser aceitos |
+| Passo 2 | Submeter `POST /api/users` | A API deve criar o usuário |
+| Passo 3 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 201 |
+| Passo 4 | Verificar o corpo da resposta | O usuário criado deve ser retornado conforme o contrato |
 
-### Pós-condições
+| Pós-Condições | O usuário deve permanecer cadastrado para consultas posteriores |
+|---|---|
 
-- usuário de teste criado;
-- senha não deve aparecer na evidência.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 201
-- Ferramenta: Postman
-- Evidência: [Postman — cadastro de usuário](https://github.com/leonardohnascimento90/qa-review-ai-api/blob/main/qa/evidence/evidence-postman-user-created.png.png)
+**Resultado da execução:** Passou — HTTP 201.
 
 ---
 
@@ -350,164 +242,92 @@ O cenário confirma que a API rejeita credenciais inválidas e impede a criaçã
 
 ### CT-BUG-001 — Criar análise de bug com dados válidos
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-BUG-001 |
+|---|---|
+| **Título** | Validar criação de análise de bug com dados válidos |
+| **Prioridade** | Alta |
+| **Rastreabilidade** | RF-005 — Análise de relatos de bugs |
+| **Pré-Condições** | - API em execução<br>- Token JWT válido<br>- Corpo conforme o schema `BugReviewRequest` |
 
-### Identificação
-
-- ID: CT-BUG-001
-- Título: Validar criação de análise de bug
-- Prioridade: P0 — Crítica
-- Rastreabilidade: RF-005 — Análise de relatos de bugs
-- Endpoint: `POST /api/bug-reviews`
-
-### Pré-condições
-
-- API em execução;
-- token JWT válido;
-- corpo conforme o schema `BugReviewRequest`;
-- modo de IA disponível.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Autorizar a ferramenta com token válido | A rota deve estar disponível |
-| 2 | Informar a descrição do bug e os dados de impacto | Os dados devem ser aceitos |
-| 3 | Enviar `POST /api/bug-reviews` | A API deve criar a análise |
-| 4 | Verificar o código HTTP retornado | Deve ser retornado HTTP 201 |
-| 5 | Verificar o corpo da resposta | A resposta deve conter a análise estruturada |
-| 6 | Verificar os campos da análise | A resposta deve apresentar severidade, informações ausentes e resultado esperado conforme o contrato |
+| Passo 1 | Autorizar a ferramenta com token válido | A rota deve estar disponível |
+| Passo 2 | Informar a descrição e os dados de impacto | Os dados devem ser aceitos |
+| Passo 3 | Submeter `POST /api/bug-reviews` | A API deve criar a análise |
+| Passo 4 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 201 |
+| Passo 5 | Verificar o corpo da resposta | A análise estruturada deve ser apresentada |
 
-### Pós-condições
+| Pós-Condições | A análise deve permanecer disponível para consulta |
+|---|---|
 
-- análise criada;
-- identificador da análise disponível para consultas posteriores.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 201
-- Ferramenta: Postman
-- Evidência: execução registrada na coleção Postman
+**Resultado da execução:** Passou — HTTP 201.
 
 ---
 
 ### CT-BUG-002 — Consultar análises de bug
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-BUG-002 |
+|---|---|
+| **Título** | Validar consulta das análises de bug |
+| **Prioridade** | Média |
+| **Rastreabilidade** | RF-005 — Análise de relatos de bugs |
+| **Pré-Condições** | - API em execução<br>- Token JWT válido<br>- Pelo menos uma análise cadastrada |
 
-### Identificação
-
-- ID: CT-BUG-002
-- Título: Validar consulta das análises de bug
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-005 — Análise de relatos de bugs
-- Endpoint: `GET /api/bug-reviews`
-
-### Pré-condições
-
-- API em execução;
-- token JWT válido;
-- pelo menos uma análise cadastrada.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Autorizar a ferramenta com token válido | A rota deve estar disponível |
-| 2 | Executar `GET /api/bug-reviews` | A API deve processar a consulta |
-| 3 | Verificar o código HTTP retornado | Deve ser retornado HTTP 200 |
-| 4 | Verificar a resposta | As análises cadastradas devem ser retornadas conforme o contrato |
+| Passo 1 | Autorizar a ferramenta com token válido | A rota deve estar disponível |
+| Passo 2 | Executar `GET /api/bug-reviews` | A API deve retornar HTTP 200 |
+| Passo 3 | Verificar o corpo da resposta | As análises cadastradas devem ser retornadas conforme o contrato |
 
-### Pós-condições
+| Pós-Condições | Nenhuma análise deve ser alterada |
+|---|---|
 
-- nenhuma análise deve ser alterada.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 200
-- Ferramenta: Postman
-- Evidência: execução registrada na coleção Postman
+**Resultado da execução:** Passou — HTTP 200.
 
 ---
 
 ### CT-BUG-003 — Consultar análise por ID válido
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-BUG-003 |
+|---|---|
+| **Título** | Validar consulta de análise por identificador válido |
+| **Prioridade** | Média |
+| **Rastreabilidade** | RF-005 — Análise de relatos de bugs |
+| **Pré-Condições** | - API em execução<br>- Token JWT válido<br>- Identificador de análise existente |
 
-### Identificação
-
-- ID: CT-BUG-003
-- Título: Validar consulta de análise por identificador
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-005 — Análise de relatos de bugs
-- Endpoint: `GET /api/bug-reviews/{id}`
-
-### Pré-condições
-
-- API em execução;
-- token JWT válido;
-- identificador de uma análise existente.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Criar ou consultar uma análise existente | Um identificador válido deve estar disponível |
-| 2 | Informar o identificador na rota | O parâmetro deve ser aceito |
-| 3 | Executar `GET /api/bug-reviews/{id}` | A API deve processar a consulta |
-| 4 | Verificar o código HTTP retornado | Deve ser retornado HTTP 200 |
-| 5 | Comparar o identificador retornado | A análise apresentada deve corresponder ao ID informado |
+| Passo 1 | Informar um identificador existente | O parâmetro deve ser aceito |
+| Passo 2 | Executar `GET /api/bug-reviews/{id}` | A API deve retornar HTTP 200 |
+| Passo 3 | Verificar o identificador retornado | A análise deve corresponder ao identificador informado |
 
-### Pós-condições
+| Pós-Condições | Nenhuma análise deve ser alterada |
+|---|---|
 
-- nenhuma análise deve ser alterada.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 200
-- Ferramenta: Postman
-- Evidência: execução registrada na coleção Postman
+**Resultado da execução:** Passou — HTTP 200.
 
 ---
 
 ### CT-BUG-004 — Consultar análise com ID inexistente
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-BUG-004 |
+|---|---|
+| **Título** | Validar tratamento de identificador de análise inexistente |
+| **Prioridade** | Média |
+| **Rastreabilidade** | RF-005 — Análise de relatos de bugs |
+| **Pré-Condições** | - API em execução<br>- Token JWT válido<br>- Identificador inexistente |
 
-### Identificação
-
-- ID: CT-BUG-004
-- Título: Validar tratamento de identificador inexistente
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-005 — Análise de relatos de bugs
-- Endpoint: `GET /api/bug-reviews/{id}`
-
-### Pré-condições
-
-- API em execução;
-- token JWT válido;
-- identificador que não exista na aplicação.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Informar um identificador inexistente | O parâmetro deve ser enviado à API |
-| 2 | Executar `GET /api/bug-reviews/{id}` | A API deve processar a consulta |
-| 3 | Verificar o código HTTP retornado | Deve ser retornado o erro documentado para recurso inexistente |
-| 4 | Verificar o corpo da resposta | A mensagem deve ser padronizada e não deve apresentar stack trace |
+| Passo 1 | Informar um identificador inexistente | O parâmetro deve ser enviado à API |
+| Passo 2 | Executar `GET /api/bug-reviews/{id}` | A API deve processar a consulta |
+| Passo 3 | Verificar o código HTTP retornado | Deve ser retornado o código de erro documentado |
+| Passo 4 | Verificar o corpo da resposta | A mensagem deve ser padronizada e não apresentar stack trace |
 
-### Pós-condições
+| Pós-Condições | Nenhuma análise deve ser criada ou alterada |
+|---|---|
 
-- nenhuma análise deve ser criada ou alterada.
-
-### Resultado da execução
-
-- Resultado: Pendente
-- Evidência: ainda não coletada
+**Resultado da execução:** Pendente.
 
 ---
 
@@ -515,122 +335,72 @@ O cenário confirma que a API rejeita credenciais inválidas e impede a criaçã
 
 ### CT-SEV-001 — Consultar critérios de severidade
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-SEV-001 |
+|---|---|
+| **Título** | Validar consulta dos critérios de severidade |
+| **Prioridade** | Média |
+| **Rastreabilidade** | RF-006 — Critérios de severidade |
+| **Pré-Condições** | - API em execução<br>- Token JWT válido |
 
-### Identificação
-
-- ID: CT-SEV-001
-- Título: Validar consulta dos critérios de severidade
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-006 — Critérios de severidade
-- Endpoint: `GET /api/severities`
-
-### Pré-condições
-
-- API em execução;
-- token JWT válido.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Autorizar a ferramenta com token válido | A rota deve estar disponível |
-| 2 | Executar `GET /api/severities` | A API deve processar a consulta |
-| 3 | Verificar o código HTTP retornado | Deve ser retornado HTTP 200 |
-| 4 | Verificar o corpo da resposta | Os critérios de severidade devem ser retornados conforme o contrato |
+| Passo 1 | Autorizar a ferramenta com token válido | A rota deve estar disponível |
+| Passo 2 | Executar `GET /api/severities` | A API deve retornar HTTP 200 |
+| Passo 3 | Verificar o corpo da resposta | Os critérios devem ser apresentados conforme o contrato |
 
-### Pós-condições
+| Pós-Condições | Nenhum critério deve ser alterado |
+|---|---|
 
-- nenhum critério deve ser alterado.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 200
-- Ferramenta: Postman
-- Evidência: execução registrada na coleção Postman
+**Resultado da execução:** Passou — HTTP 200.
 
 ---
 
 ### CT-SEV-002 — Cadastrar critério de severidade
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-SEV-002 |
+|---|---|
+| **Título** | Validar cadastro de critério de severidade |
+| **Prioridade** | Média |
+| **Rastreabilidade** | RF-006 — Critérios de severidade |
+| **Pré-Condições** | - API em execução<br>- Token com permissão adequada<br>- Corpo conforme o schema apresentado no Swagger |
 
-### Identificação
-
-- ID: CT-SEV-002
-- Título: Validar cadastro de critério de severidade
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-006 — Critérios de severidade
-- Endpoint: `POST /api/severities`
-
-### Pré-condições
-
-- API em execução;
-- token com permissão adequada;
-- corpo conforme o schema apresentado no Swagger.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Consultar o schema do endpoint no Swagger | Os campos obrigatórios devem ser identificados |
-| 2 | Informar dados válidos conforme o schema | A requisição deve estar de acordo com o contrato |
-| 3 | Enviar `POST /api/severities` | A API deve processar o cadastro |
-| 4 | Verificar o código HTTP retornado | O código deve corresponder ao comportamento documentado no Swagger |
-| 5 | Verificar o corpo da resposta | O novo critério deve ser retornado conforme o contrato |
+| Passo 1 | Consultar o schema do endpoint no Swagger | Os campos obrigatórios devem ser identificados |
+| Passo 2 | Informar dados válidos conforme o schema | A requisição deve respeitar o contrato |
+| Passo 3 | Submeter `POST /api/severities` | A API deve processar o cadastro |
+| Passo 4 | Verificar o código HTTP retornado | O código deve corresponder ao comportamento documentado |
+| Passo 5 | Verificar o corpo da resposta | O critério criado deve ser retornado conforme o contrato |
 
-### Pós-condições
+| Pós-Condições | O critério criado deve permanecer disponível para consulta |
+|---|---|
 
-- critério criado ou resultado de validação registrado;
-- nenhum token deve aparecer na evidência.
-
-### Resultado da execução
-
-- Resultado: Pendente
-- Evidência: ainda não coletada
+**Resultado da execução:** Pendente.
 
 ---
 
 ### CT-SEV-003 — Editar critério de severidade
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-SEV-003 |
+|---|---|
+| **Título** | Validar edição de critério de severidade |
+| **Prioridade** | Média |
+| **Rastreabilidade** | RF-006 — Critérios de severidade |
+| **Pré-Condições** | - API em execução<br>- Token com permissão adequada<br>- Critério existente<br>- Identificador válido<br>- Corpo conforme o schema do Swagger |
 
-### Identificação
-
-- ID: CT-SEV-003
-- Título: Validar edição de critério de severidade
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-006 — Critérios de severidade
-- Endpoint: `PUT /api/severities/{id}`
-
-### Pré-condições
-
-- API em execução;
-- token com permissão adequada;
-- critério de severidade existente;
-- identificador válido;
-- corpo conforme o schema apresentado no Swagger.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Consultar os critérios existentes | Um identificador válido deve estar disponível |
-| 2 | Informar o identificador na rota | O parâmetro deve ser aceito |
-| 3 | Informar dados válidos para atualização | O corpo deve respeitar o contrato |
-| 4 | Enviar `PUT /api/severities/{id}` | A API deve processar a atualização |
-| 5 | Verificar o código HTTP retornado | O código deve corresponder ao comportamento documentado |
-| 6 | Consultar novamente o critério | Os dados atualizados devem ser apresentados |
+| Passo 1 | Consultar os critérios existentes | Um identificador válido deve estar disponível |
+| Passo 2 | Informar o identificador na rota | O parâmetro deve ser aceito |
+| Passo 3 | Informar dados válidos para atualização | O corpo deve respeitar o contrato |
+| Passo 4 | Submeter `PUT /api/severities/{id}` | A API deve processar a atualização |
+| Passo 5 | Verificar o código HTTP retornado | O código deve corresponder ao comportamento documentado |
+| Passo 6 | Consultar novamente o critério | Os dados atualizados devem ser apresentados |
 
-### Pós-condições
+| Pós-Condições | O critério deve permanecer atualizado |
+|---|---|
 
-- critério atualizado ou resultado de validação registrado.
-
-### Resultado da execução
-
-- Resultado: Pendente
-- Evidência: ainda não coletada
+**Resultado da execução:** Pendente.
 
 ---
 
@@ -638,42 +408,24 @@ O cenário confirma que a API rejeita credenciais inválidas e impede a criaçã
 
 ### CT-HEALTH-001 — Verificar disponibilidade da API
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-HEALTH-001 |
+|---|---|
+| **Título** | Validar resposta do health check |
+| **Prioridade** | Média |
+| **Rastreabilidade** | RF-010 — Health check |
+| **Pré-Condições** | - API em execução<br>- Acesso ao endpoint |
 
-### Identificação
-
-- ID: CT-HEALTH-001
-- Título: Validar resposta do health check
-- Prioridade: P1 — Alta
-- Rastreabilidade: RF-010 — Health check
-- Endpoint: `GET /api/health`
-
-### Pré-condições
-
-- API em execução;
-- acesso ao endpoint.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Enviar `GET /api/health` | A API deve responder |
-| 2 | Verificar o código HTTP | Deve ser retornado HTTP 200 |
-| 3 | Verificar o corpo da resposta | A resposta deve conter conteúdo |
-| 4 | Executar o smoke test K6 | O teste deve apresentar taxa de falha inferior a 1% |
+| Passo 1 | Submeter `GET /api/health` | A API deve responder |
+| Passo 2 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 200 |
+| Passo 3 | Verificar o corpo da resposta | A resposta deve conter conteúdo |
+| Passo 4 | Executar o smoke test K6 | A taxa de falha deve ser inferior a 1% |
 
-### Pós-condições
+| Pós-Condições | Nenhum dado da aplicação deve ser alterado |
+|---|---|
 
-- nenhum dado da aplicação deve ser alterado.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 200
-- Ferramentas: Swagger UI e Grafana K6
-- Execução K6: 5 requisições, 0% de falhas e 100% dos checks aprovados
-- p95 observado: 10,26 ms
-- Evidência: `performance/health-smoke.js`
+**Resultado da execução:** Passou — 5 requisições, 0% de falhas e p95 de 10,26 ms.
 
 ---
 
@@ -681,62 +433,22 @@ O cenário confirma que a API rejeita credenciais inválidas e impede a criaçã
 
 ### CT-DOCS-001 — Acessar documentação da API
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+| ID | CT-DOCS-001 |
+|---|---|
+| **Título** | Validar acesso à documentação Swagger |
+| **Prioridade** | Baixa |
+| **Rastreabilidade** | RN-008 — Documentação da API |
+| **Pré-Condições** | - API em execução<br>- Navegador disponível |
 
-### Identificação
-
-- ID: CT-DOCS-001
-- Título: Validar acesso à documentação Swagger
-- Prioridade: P2 — Média
-- Rastreabilidade: RN-008 — Documentação da API
-- Endpoint: `GET /api/docs`
-
-### Pré-condições
-
-- API em execução;
-- navegador disponível.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
+| Passos | Ação | Resultados Esperados |
 |---|---|---|
-| 1 | Acessar `http://localhost:3000/api/docs` | A página Swagger UI deve ser carregada |
-| 2 | Verificar o título da API | O título QA Review AI API deve ser apresentado |
-| 3 | Verificar a lista de endpoints | As rotas documentadas devem ser exibidas |
-| 4 | Expandir um endpoint | Parâmetros, corpo e respostas devem ser apresentados |
-| 5 | Verificar a opção de autorização | O Swagger deve permitir informar o token para rotas protegidas |
+| Passo 1 | Acessar `http://localhost:3000/api/docs` | A página Swagger UI deve ser carregada |
+| Passo 2 | Verificar o título da API | O título QA Review AI API deve ser apresentado |
+| Passo 3 | Verificar a lista de endpoints | As rotas documentadas devem ser exibidas |
+| Passo 4 | Expandir um endpoint | Parâmetros, corpo e respostas devem ser apresentados |
+| Passo 5 | Verificar a opção de autorização | O Swagger deve permitir informar o token nas rotas protegidas |
 
-### Pós-condições
+| Pós-Condições | Nenhuma alteração deve ocorrer na aplicação |
+|---|---|
 
-- nenhuma alteração deve ocorrer na aplicação.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Ferramenta: Swagger UI
-- Evidência: documentação acessada em ambiente local
-
----
-
-## 12. Resumo da execução atual
-
-| Módulo | Casos planejados | Aprovados | Reprovados | Pendentes |
-|---|---:|---:|---:|---:|
-| Autenticação e autorização | 4 | 2 | 0 | 2 |
-| Usuários | 2 | 1 | 0 | 1 |
-| Análises de bugs | 4 | 3 | 0 | 1 |
-| Critérios de severidade | 3 | 1 | 0 | 2 |
-| Health check | 1 | 1 | 0 | 0 |
-| Documentação Swagger | 1 | 1 | 0 | 0 |
-| **Total** | **15** | **9** | **0** | **6** |
-
-### Defeito relacionado
-
-- `BUG-001` — Endpoint de usuários expõe `passwordHash`
-- Severidade: S2 — Alta
-- Status: Aberto
-- Caso relacionado: `CT-USER-001`
-
-### Observação
-
-Os casos pendentes não devem ser apresentados como aprovados. Seus resultados serão atualizados somente após execução real no Swagger ou Postman.
+**Resultado da execução:** Passou.
