@@ -78,8 +78,6 @@ Nenhum defeito será registrado nesta sessão antes da execução real.
 
 #### Evidências
 
-A registrar após a execução, sem publicar tokens ou senhas.
-
 ---
 
 ### Sessão EXP-002 — Consulta e cadastro de usuários
@@ -131,7 +129,7 @@ Verificar se os dados retornados pela API são adequados ao consumo do cliente e
 
 #### Evidências
 
-Evidência registrada de forma sanitizada no repositório. Nenhum hash, token ou senha deve ser publicado.
+Evidência registrada de forma sanitizada no repositório.
 
 ---
 
@@ -184,7 +182,7 @@ Nenhum defeito será registrado nesta sessão antes da execução real.
 
 #### Evidências
 
-A registrar após a execução, sem publicar tokens ou informações sensíveis.
+A registrar após a execução.
 
 ---
 
