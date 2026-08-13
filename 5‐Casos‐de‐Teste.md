@@ -143,7 +143,7 @@ Um caso somente será considerado concluído quando:
 ### Observações
 
 O token utilizado na execução não deve ser publicado na Wiki, no repositório ou em evidências públicas.
-
+---
 ### CT-AUTH-002 — Login com credenciais inválidas
 
 **Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
