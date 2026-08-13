@@ -1,13 +1,93 @@
-# Casos de Teste
+# Cenários e Casos de Teste
 
-## Convenções
+**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
 
-- P0: prioridade crítica;
-- P1: prioridade alta;
-- P2: prioridade média;
-- Resultado “Pendente”: ainda não executado;
-- Resultado “Falhou”: comportamento diferente do esperado;
-- Resultado “Passou”: comportamento confirmado na execução.
+## 1. Objetivo
+
+Este documento apresenta os cenários e casos de teste definidos para a validação manual da QA Review AI API.
+
+Os casos foram elaborados considerando:
+
+- funcionalidades implementadas;
+- requisitos e regras de negócio;
+- autenticação JWT;
+- permissões por perfil;
+- validações de entrada;
+- códigos HTTP;
+- estrutura das respostas;
+- critérios de severidade;
+- cobertura existente nos testes automatizados.
+
+A execução manual será realizada principalmente por meio do Swagger UI e do Postman, permitindo comparar o comportamento observado com o resultado esperado de cada caso de teste.
+
+## 2. Padrão de identificação
+
+Os casos de teste utilizam o padrão:
+
+CT-[MÓDULO]-[NÚMERO]
+
+### Prefixos utilizados
+
+| Prefixo | Módulo |
+|---|---|
+| CT-AUTH | Autenticação e autorização |
+| CT-USER | Usuários |
+| CT-BUG | Análises de bugs |
+| CT-SEV | Critérios de severidade |
+| CT-HEALTH | Health check |
+| CT-DOCS | Documentação Swagger |
+
+### Exemplos
+
+- `CT-AUTH-001` — primeiro caso do módulo de autenticação;
+- `CT-USER-001` — primeiro caso do módulo de usuários;
+- `CT-BUG-001` — primeiro caso do módulo de análises de bugs.
+
+## 3. Estrutura dos casos de teste
+
+Cada caso de teste deverá apresentar:
+
+- ID: identificador único;
+- título: objetivo do teste;
+- prioridade: ordem de importância para execução;
+- rastreabilidade: requisito relacionado;
+- endpoint: operação da API utilizada;
+- pré-condições: condições necessárias antes da execução;
+- dados de teste: informações utilizadas na requisição;
+- passos: ações realizadas pelo testador;
+- resultados esperados: comportamento esperado para cada passo;
+- pós-condições: situação esperada após o teste;
+- resultado da execução: comportamento observado;
+- status: Passou, Falhou ou Pendente;
+- evidência: referência para a evidência coletada;
+- observações: informações adicionais relevantes.
+
+Os campos de resultado, status, evidência e observações serão atualizados durante a execução manual.
+
+## 4. Cobertura planejada
+
+| Módulo | Casos planejados |
+|---|---:|
+| Autenticação e autorização | 4 |
+| Usuários | 2 |
+| Análises de bugs | 4 |
+| Critérios de severidade | 3 |
+| Health check | 1 |
+| Documentação Swagger | 1 |
+| **Total** | **15** |
+
+A quantidade representa a cobertura manual inicialmente planejada para a API e poderá ser ajustada conforme novos cenários forem identificados durante a execução exploratória.
+
+## 5. Critérios para atualização
+
+Um caso somente será considerado concluído quando:
+
+- tiver sido executado no Swagger ou Postman;
+- o código HTTP tiver sido registrado;
+- o resultado observado tiver sido comparado ao esperado;
+- a evidência necessária tiver sido coletada;
+- o status tiver sido atualizado;
+- eventual defeito tiver sido relacionado ao caso de teste.
 
 ## CT-001 — Login com credenciais válidas
 
