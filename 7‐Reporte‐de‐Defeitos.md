@@ -34,5 +34,3 @@ O campo `passwordHash` não é necessário para o consumidor da API. Sua exposi�
 ## Observação
 
 O defeito permanece aberto para acompanhamento. Após uma eventual correção, o caso `CT-USER-001` deverá ser executado novamente para confirmar que o campo `passwordHash` não é mais retornado.
-
-Tokens, senhas e hashes completos não devem ser publicados na documentação ou nas evidências.
