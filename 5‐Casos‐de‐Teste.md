@@ -89,7 +89,7 @@ Um caso somente será considerado concluído quando:
 - o status tiver sido atualizado;
 - eventual defeito tiver sido relacionado ao caso de teste.
 
-## 6. Autenticação
+## 6. Autenticação e autorização
 
 ### CT-AUTH-001 — Login com credenciais válidas
 
@@ -144,15 +144,56 @@ Um caso somente será considerado concluído quando:
 
 O token utilizado na execução não deve ser publicado na Wiki, no repositório ou em evidências públicas.
 
-## CT-002 — Login com credenciais inválidas
+### CT-AUTH-002 — Login com credenciais inválidas
 
-- Prioridade: P0
+**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
+
+### Identificação
+
+- ID: CT-AUTH-002
+- Título: Validar rejeição de login com credenciais inválidas
+- Prioridade: P0 — Crítica
+- Rastreabilidade: RF-001 — Autenticação
 - Endpoint: `POST /api/auth/login`
-- Pré-condição: nenhuma
-- Dados: senha inválida ou usuário inexistente
-- Resultado esperado: HTTP 401
-- Resultado observado: Passou
-- Evidência: execução realizada no Swagger
+
+### Pré-condições
+
+- API em execução;
+- acesso ao Swagger ou Postman;
+- usuário inexistente ou senha inválida disponível para o teste.
+
+### Dados de teste
+
+- e-mail válido com senha inválida ou e-mail não cadastrado;
+- senha propositalmente incorreta.
+
+### Passos
+
+| Passo | Ação | Resultado esperado |
+|---|---|---|
+| 1 | Acessar o endpoint `POST /api/auth/login` | O endpoint deve estar disponível |
+| 2 | Informar as credenciais inválidas | Os dados devem ser aceitos para processamento |
+| 3 | Enviar a requisição | A API deve rejeitar a autenticação |
+| 4 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 401 |
+| 5 | Verificar o corpo da resposta | Deve ser apresentada uma mensagem de credenciais inválidas |
+| 6 | Verificar os dados retornados | A resposta não deve conter token JWT nem senha |
+
+### Pós-condições
+
+- nenhum token deve ser gerado;
+- o usuário não deve ser autenticado;
+- nenhuma alteração deve ser realizada nos dados da aplicação.
+
+### Resultado da execução
+
+- Resultado: Passou
+- Código HTTP observado: 401
+- Ferramenta: Swagger UI
+- Evidência: execução realizada no ambiente local
+
+### Observações
+
+O cenário confirma que a API rejeita credenciais inválidas e impede a criação de uma sessão autenticada.
 
 ## CT-003 — Consulta de usuários autenticada
 
