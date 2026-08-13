@@ -91,7 +91,7 @@ Um caso somente será considerado concluído quando:
 
 ## 6. Autenticação e autorização
 
-**CT-AUTH-001 — Login com credenciais válidas**
+### CT-AUTH-001 — Login com credenciais válidas
 
 | ID | CT-AUTH-001 |
 |---|---|
@@ -111,8 +111,6 @@ Um caso somente será considerado concluído quando:
 
 | Pós-Condições | - Usuário autenticado<br>- Token JWT disponível para autorização das rotas protegidas |
 |---|---|
-
----
 
 ---
 
@@ -136,11 +134,7 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | Nenhum token deve ser gerado e o usuário não deve ser autenticado |
 |---|---|
 
-**Resultado da execução:** Passou — HTTP 401.
-
 ---
-
-## 6. Autenticação e autorização
 
 ### CT-AUTH-003 — Autorizar acesso às rotas protegidas
 
@@ -163,8 +157,6 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | As rotas protegidas permanecem autorizadas durante a sessão de teste |
 |---|---|
 
-**Resultado da execução:** Passou.
-
 ---
 
 ### CT-AUTH-004 — Acesso a rota protegida sem token
@@ -185,10 +177,6 @@ Um caso somente será considerado concluído quando:
 
 | Pós-Condições | Nenhum dado de usuário deve ser retornado |
 |---|---|
-
-**Resultado da execução:** Pendente.
-
----
 
 ## 7. Usuários
 
@@ -211,8 +199,6 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | Nenhum usuário deve ser alterado |
 |---|---|
 
-**Resultado da execução:** Passou com ressalva — HTTP 200. Foi identificado o retorno do campo `passwordHash`.
-
 ---
 
 ### CT-USER-002 — Cadastro de usuário válido
@@ -233,10 +219,6 @@ Um caso somente será considerado concluído quando:
 
 | Pós-Condições | O usuário deve permanecer cadastrado para consultas posteriores |
 |---|---|
-
-**Resultado da execução:** Passou — HTTP 201.
-
----
 
 ## 8. Análises de bugs
 
@@ -260,8 +242,6 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | A análise deve permanecer disponível para consulta |
 |---|---|
 
-**Resultado da execução:** Passou — HTTP 201.
-
 ---
 
 ### CT-BUG-002 — Consultar análises de bug
@@ -282,8 +262,6 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | Nenhuma análise deve ser alterada |
 |---|---|
 
-**Resultado da execução:** Passou — HTTP 200.
-
 ---
 
 ### CT-BUG-003 — Consultar análise por ID válido
@@ -303,8 +281,6 @@ Um caso somente será considerado concluído quando:
 
 | Pós-Condições | Nenhuma análise deve ser alterada |
 |---|---|
-
-**Resultado da execução:** Passou — HTTP 200.
 
 ---
 
@@ -327,10 +303,6 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | Nenhuma análise deve ser criada ou alterada |
 |---|---|
 
-**Resultado da execução:** Pendente.
-
----
-
 ## 9. Critérios de severidade
 
 ### CT-SEV-001 — Consultar critérios de severidade
@@ -350,8 +322,6 @@ Um caso somente será considerado concluído quando:
 
 | Pós-Condições | Nenhum critério deve ser alterado |
 |---|---|
-
-**Resultado da execução:** Passou — HTTP 200.
 
 ---
 
@@ -374,8 +344,6 @@ Um caso somente será considerado concluído quando:
 
 | Pós-Condições | O critério criado deve permanecer disponível para consulta |
 |---|---|
-
-**Resultado da execução:** Pendente.
 
 ---
 
@@ -400,10 +368,6 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | O critério deve permanecer atualizado |
 |---|---|
 
-**Resultado da execução:** Pendente.
-
----
-
 ## 10. Health check
 
 ### CT-HEALTH-001 — Verificar disponibilidade da API
@@ -424,10 +388,6 @@ Um caso somente será considerado concluído quando:
 
 | Pós-Condições | Nenhum dado da aplicação deve ser alterado |
 |---|---|
-
-**Resultado da execução:** Passou — 5 requisições, 0% de falhas e p95 de 10,26 ms.
-
----
 
 ## 11. Documentação Swagger
 
@@ -451,4 +411,3 @@ Um caso somente será considerado concluído quando:
 | Pós-Condições | Nenhuma alteração deve ocorrer na aplicação |
 |---|---|
 
-**Resultado da execução:** Passou.
