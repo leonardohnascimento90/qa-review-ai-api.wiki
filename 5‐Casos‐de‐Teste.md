@@ -89,13 +89,15 @@ Um caso somente será considerado concluído quando:
 - o status tiver sido atualizado;
 - eventual defeito tiver sido relacionado ao caso de teste.
 
-## CT-001 — Login com credenciais válidas
+## 6. Autenticação
+
+## CT-AUTH-001 — Login com credenciais válidas
 
 **Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
 
 ### Identificação
 
-- ID: CT-001
+- ID: CT-AUTH-001
 - Título: Validar login com credenciais válidas
 - Prioridade: P0 — Crítica
 - Rastreabilidade: RF-001 — Autenticação
