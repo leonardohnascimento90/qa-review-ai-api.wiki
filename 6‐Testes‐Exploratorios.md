@@ -1,219 +1,211 @@
-# Testes Exploratórios
+# Relatórios de Sessão Exploratória
 
-## Objetivo
+**Inspirado no artigo de John Bach sobre Session-Based Test Management (2001).**
 
-Explorar comportamentos da QA Review AI API que não estão totalmente cobertos pelos casos de teste planejados.
+## 1. Objetivo
 
-Os testes exploratórios serão executados manualmente no Swagger e registrados somente quando houver evidência.
+Registrar sessões de testes exploratórios realizadas na QA Review AI API.
 
-## Regras da sessão
+Os relatórios devem documentar:
 
-Cada sessão deve registrar:
+- objetivo da sessão;
+- funcionalidade explorada;
+- Test Charter;
+- heurística utilizada;
+- duração;
+- informações observadas;
+- riscos;
+- defeitos;
+- perguntas levantadas;
+- evidências.
 
-- data;
-- ambiente;
-- endpoint;
-- dados utilizados;
-- comportamento observado;
-- dúvidas;
-- defeitos encontrados;
-- evidência sanitizada.
+Nenhuma sessão será considerada executada sem registro real de data, horário, duração e resultado.
 
-Não registrar:
+## 2. Convenções
 
-- senhas;
-- tokens;
-- passwordHash;
-- chaves de API;
-- dados pessoais desnecessários.
+As observações das sessões utilizam:
 
-## CH-001 — Autenticação e autorização
+- `(I)` Informação observada;
+- `(R)` Risco identificado;
+- `(D)` Defeito encontrado;
+- `(P)` Pergunta gerada durante a exploração.
 
-### Missão
+## 3. Sessões planejadas
 
-Verificar se as rotas protegidas rejeitam acessos sem autenticação ou com autenticação inválida.
+### Sessão EXP-001 — Autenticação e autorização
 
-### Alvos
+#### Identificação
+
+- ID: EXP-001
+- Testador: Leonardo Nascimento
+- Módulo: Autenticação e autorização
+- Status: Planejada
+- Data e hora de início: A registrar
+- Duração: A registrar
+
+#### Test Charter
+
+Explorar os fluxos de autenticação e autorização da API, observando o comportamento com credenciais válidas, credenciais inválidas, token válido, token ausente e perfis diferentes.
+
+#### Objetivo
+
+Verificar se a API protege corretamente as rotas e diferencia autenticação de autorização.
+
+#### Heurística
+
+- Error Guessing;
+- análise de estados;
+- abordagem contrária à regra esperada.
+
+#### Escopo explorado
 
 - `POST /api/auth/login`;
+- autorização no Swagger;
+- acesso a rotas protegidas;
+- token ausente;
+- token inválido;
+- perfis administrador e analista.
+
+#### Notas
+
+- `(I) A registrar durante a execução.`
+- `(R) A registrar durante a execução.`
+- `(P) A registrar durante a execução.`
+
+#### Defeitos
+
+Nenhum defeito será registrado nesta sessão antes da execução real.
+
+#### Evidências
+
+A registrar após a execução, sem publicar tokens ou senhas.
+
+---
+
+### Sessão EXP-002 — Consulta e cadastro de usuários
+
+#### Identificação
+
+- ID: EXP-002
+- Testador: Leonardo Nascimento
+- Módulo: Usuários
+- Status: Parcialmente explorada
+- Data e hora de início: A registrar
+- Duração: A registrar
+
+#### Test Charter
+
+Explorar o cadastro e a consulta de usuários, observando validações, permissões, paginação e exposição de informações sensíveis.
+
+#### Objetivo
+
+Verificar se os dados retornados pela API são adequados ao consumo do cliente e se informações sensíveis são protegidas.
+
+#### Heurística
+
+- Error Guessing;
+- análise de dados sensíveis;
+- análise de limites e variações de entrada.
+
+#### Escopo explorado
+
 - `POST /api/users`;
 - `GET /api/users`;
-- `POST /api/bug-reviews`;
-- `GET /api/bug-reviews`;
-- `GET /api/severities`.
+- paginação;
+- perfis de usuário;
+- campos retornados na resposta.
 
-### Explorações
+#### Notas
 
-- executar rota protegida sem token;
-- utilizar token inválido;
-- utilizar token expirado;
-- comparar permissões de diferentes perfis;
-- verificar o código HTTP retornado;
-- verificar se a mensagem de erro não expõe informações internas.
+- `(I) A consulta de usuários retornou HTTP 200 e estrutura paginada com os campos page, limit, total e items.`
+- `(I) Foi observado que os itens retornados incluem o campo passwordHash.`
+- `(R) A exposição de passwordHash representa risco de segurança.`
+- `(D) O comportamento foi registrado como BUG-001.`
+- `(P) A resposta deveria retornar somente os campos necessários para consulta?`
 
-### Resultado
+#### Defeitos
 
-Pendente de execução completa.
+- BUG-001 — Endpoint de usuários expõe `passwordHash`;
+- severidade: S2 — Alta;
+- status: Aberto.
 
-## CH-002 — Paginação de usuários
+#### Evidências
 
-### Missão
+Evidência registrada de forma sanitizada no repositório. Nenhum hash, token ou senha deve ser publicado.
 
-Explorar os limites da consulta paginada de usuários.
+---
 
-### Endpoint
+### Sessão EXP-003 — Criação e consulta de análises de bugs
 
-`GET /api/users`
+#### Identificação
 
-### Explorações
+- ID: EXP-003
+- Testador: Leonardo Nascimento
+- Módulo: Análises de bugs
+- Status: Planejada
+- Data e hora de início: A registrar
+- Duração: A registrar
 
-- `page=1` e `limit=10`;
-- página inexistente;
-- página igual a zero;
-- limite igual a zero;
-- limite negativo;
-- limite muito alto;
-- parâmetros ausentes;
-- parâmetros com texto.
+#### Test Charter
 
-### Verificar
+Explorar a criação e a consulta de análises de relatos de bugs, variando as informações de impacto, abrangência, risco e dados obrigatórios.
 
-- código HTTP;
-- quantidade de itens;
-- valor de `total`;
-- comportamento de página vazia;
-- ausência de dados sensíveis;
-- presença indevida de `passwordHash`.
+#### Objetivo
 
-### Resultado
+Verificar se a API valida os dados recebidos e se a severidade sugerida é coerente com os critérios cadastrados.
 
-A consulta com `page=1` e `limit=10` foi executada.
+#### Heurística
 
-Foi identificado o defeito BUG-001 relacionado à exposição de `passwordHash`.
+- Error Guessing;
+- análise de valores extremos;
+- análise de dados ausentes;
+- abordagem baseada em risco.
 
-Os demais cenários estão pendentes.
-
-## CH-003 — Análise de relatos de bugs
-
-### Missão
-
-Explorar a criação e a consulta de análises de bugs.
-
-### Alvos
+#### Escopo a explorar
 
 - `POST /api/bug-reviews`;
 - `GET /api/bug-reviews`;
-- `GET /api/bug-reviews/{id}`.
-
-### Explorações
-
-- relato completo;
-- relato sem título;
-- relato sem descrição;
-- corpo vazio;
-- campos com tipos incorretos;
-- identificador existente;
+- `GET /api/bug-reviews/{id}`;
+- descrição vazia;
+- campos obrigatórios ausentes;
 - identificador inexistente;
-- texto muito curto;
-- texto muito longo;
-- relato ambíguo;
-- relato com informações contraditórias.
+- combinação de perda de dados e bloqueio de função essencial;
+- combinação de risco financeiro ou de segurança.
 
-### Verificar
+#### Notas
 
-- validação dos campos;
-- código HTTP;
-- estrutura da resposta;
-- severidade retornada;
-- informações ausentes;
-- resultado esperado;
-- tratamento de erros.
+- `(I) A registrar durante a execução.`
+- `(R) A registrar durante a execução.`
+- `(P) A registrar durante a execução.`
 
-### Resultado
+#### Defeitos
 
-Pendente de execução.
+Nenhum defeito será registrado nesta sessão antes da execução real.
 
-## CH-004 — Critérios de severidade
+#### Evidências
 
-### Missão
+A registrar após a execução, sem publicar tokens ou informações sensíveis.
 
-Explorar consulta, cadastro e alteração dos critérios de severidade.
+---
 
-### Alvos
+## 4. Registro de execução das sessões
 
-- `GET /api/severities`;
-- `POST /api/severities`;
-- `PUT /api/severities/{id}`.
+As sessões planejadas serão atualizadas após a execução manual.
 
-### Explorações
+Para cada sessão, deverão ser registrados:
 
-- consultar lista existente;
-- cadastrar critério válido;
-- cadastrar critério incompleto;
-- cadastrar critério duplicado;
-- alterar critério existente;
-- alterar critério inexistente;
-- utilizar identificador inválido;
-- enviar campos com tipos incorretos.
+- data e hora reais;
+- duração real;
+- funcionalidades exploradas;
+- informações observadas;
+- riscos identificados;
+- defeitos encontrados;
+- perguntas levantadas;
+- evidências;
+- conclusão da sessão.
 
-### Verificar
+## 5. Observação
 
-- regras de validação;
-- duplicidade;
-- códigos HTTP;
-- mensagens de erro;
-- consistência dos dados retornados.
+Os itens marcados como planejados não representam testes executados.
 
-### Resultado
-
-Pendente de execução.
-
-## CH-005 — Segurança das respostas
-
-### Missão
-
-Verificar se os endpoints retornam somente as informações necessárias.
-
-### Alvos
-
-Todos os endpoints autenticados, principalmente:
-
-- `GET /api/users`;
-- `POST /api/auth/login`;
-- `POST /api/bug-reviews`;
-- `GET /api/bug-reviews`.
-
-### Verificar
-
-- presença de senha;
-- presença de `passwordHash`;
-- presença de token em respostas que não sejam de login;
-- stack trace;
-- dados internos;
-- chaves de integração;
-- informações de outros usuários sem permissão.
-
-### Resultado
-
-O endpoint `GET /api/users` apresentou exposição de `passwordHash`.
-
-O defeito foi registrado como BUG-001 na página [[7-Reporte-de-Defeitos]].
-
-## Modelo de registro
-
-### Sessão
-
-- ID:
-- Data:
-- Endpoint:
-- Objetivo:
-- Dados utilizados:
-- Resultado observado:
-- Resultado esperado:
-- Evidência:
-- Defeito relacionado:
-- Próximo passo:
-
-## Situação atual
-
-Os charters foram definidos, mas ainda não foram executados integralmente.
+Os resultados somente serão preenchidos após a exploração real no Swagger UI ou Postman.
