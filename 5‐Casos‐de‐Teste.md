@@ -93,15 +93,24 @@ Um caso somente será considerado concluído quando:
 
 **CT-AUTH-001 — Login com credenciais válidas**
 
-| Campo | Informação |
+| ID | CT-AUTH-001 |
 |---|---|
-| **ID** | CT-AUTH-001 |
 | **Título** | Validar que o usuário consegue realizar login utilizando credenciais válidas |
 | **Prioridade** | Alta |
 | **Rastreabilidade** | RF-001 — Autenticação |
-| **Pré-Condições** | - API em execução;<br>- Usuário previamente cadastrado;<br>- E-mail válido;<br>- Senha válida;<br>- Acesso ao Swagger UI ou Postman. |
-| **Passos** | **Ação**<br><br>**Passo 1:** Acessar a documentação Swagger ou a coleção Postman.<br><br>**Passo 2:** Informar um e-mail válido.<br><br>**Passo 3:** Informar uma senha válida.<br><br>**Passo 4:** Submeter a requisição `POST /api/auth/login`. | **Resultados Esperados**<br><br>**Passo 1:** A ferramenta deve estar disponível para execução da requisição.<br><br>**Passo 2:** O e-mail deve ser aceito pela API.<br><br>**Passo 3:** A senha deve ser aceita pela API.<br><br>**Passo 4:** A API deve retornar HTTP 200, um token JWT e os dados do usuário autenticado. |
-| **Pós-Condições** | - Usuário autenticado;<br>- Token JWT disponível para autorização das rotas protegidas. |
+| **Pré-Condições** | - API em execução<br>- Usuário previamente cadastrado<br>- E-mail válido<br>- Senha válida<br>- Acesso ao Swagger UI ou Postman |
+
+| Passos | Ação | Resultados Esperados |
+|---|---|---|
+| Passo 1 | Acessar a documentação Swagger ou a coleção Postman | A ferramenta deve estar disponível para execução da requisição |
+| Passo 2 | Informar um e-mail válido | O e-mail deve ser aceito pela API |
+| Passo 3 | Informar uma senha válida | A senha deve ser aceita pela API |
+| Passo 4 | Submeter a requisição `POST /api/auth/login` | A API deve processar a solicitação |
+| Passo 5 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 200 |
+| Passo 6 | Verificar o corpo da resposta | A resposta deve conter um token JWT e os dados do usuário autenticado |
+
+| Pós-Condições | - Usuário autenticado<br>- Token JWT disponível para autorização das rotas protegidas |
+|---|---|
 
 ---
 
