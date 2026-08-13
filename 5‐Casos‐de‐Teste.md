@@ -91,58 +91,17 @@ Um caso somente será considerado concluído quando:
 
 ## 6. Autenticação e autorização
 
-### CT-AUTH-001 — Login com credenciais válidas
+**CT-AUTH-001 — Login com credenciais válidas**
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation.**
-
-### Identificação
-
-- ID: CT-AUTH-001
-- Título: Validar login com credenciais válidas
-- Prioridade: P0 — Crítica
-- Rastreabilidade: RF-001 — Autenticação
-- Endpoint: `POST /api/auth/login`
-
-### Pré-condições
-
-- API em execução;
-- usuário de teste cadastrado;
-- credenciais válidas disponíveis;
-- acesso ao Swagger ou Postman.
-
-### Dados de teste
-
-- e-mail: credencial válida do ambiente local;
-- senha: credencial válida do ambiente local.
-
-### Passos
-
-| Passo | Ação | Resultado esperado |
-|---|---|---|
-| 1 | Acessar a documentação Swagger ou a coleção Postman | A ferramenta deve estar disponível para envio da requisição |
-| 2 | Informar um e-mail válido | O campo deve aceitar o e-mail informado |
-| 3 | Informar uma senha válida | O campo deve aceitar a senha informada |
-| 4 | Enviar `POST /api/auth/login` | A API deve processar a solicitação |
-| 5 | Verificar o código HTTP retornado | A resposta deve retornar HTTP 200 |
-| 6 | Verificar o corpo da resposta | A resposta deve conter um token JWT e os dados do usuário autenticado |
-| 7 | Verificar os dados retornados | A senha não deve ser retornada na resposta |
-
-### Pós-condições
-
-- token JWT disponível para autorizar as rotas protegidas;
-- sessão de teste registrada na ferramenta utilizada;
-- nenhuma senha deve ser armazenada na evidência.
-
-### Resultado da execução
-
-- Resultado: Passou
-- Código HTTP observado: 200
-- Ferramenta: Swagger UI e Postman
-- Evidência: execução realizada no ambiente local
-
-### Observações
-
-O token utilizado na execução não deve ser publicado na Wiki, no repositório ou em evidências públicas.
+| Campo | Informação |
+|---|---|
+| **ID** | CT-AUTH-001 |
+| **Título** | Validar que o usuário consegue realizar login utilizando credenciais válidas |
+| **Prioridade** | Alta |
+| **Rastreabilidade** | RF-001 — Autenticação |
+| **Pré-Condições** | - API em execução;<br>- Usuário previamente cadastrado;<br>- E-mail válido;<br>- Senha válida;<br>- Acesso ao Swagger UI ou Postman. |
+| **Passos** | **Ação**<br><br>**Passo 1:** Acessar a documentação Swagger ou a coleção Postman.<br><br>**Passo 2:** Informar um e-mail válido.<br><br>**Passo 3:** Informar uma senha válida.<br><br>**Passo 4:** Submeter a requisição `POST /api/auth/login`. | **Resultados Esperados**<br><br>**Passo 1:** A ferramenta deve estar disponível para execução da requisição.<br><br>**Passo 2:** O e-mail deve ser aceito pela API.<br><br>**Passo 3:** A senha deve ser aceita pela API.<br><br>**Passo 4:** A API deve retornar HTTP 200, um token JWT e os dados do usuário autenticado. |
+| **Pós-Condições** | - Usuário autenticado;<br>- Token JWT disponível para autorização das rotas protegidas. |
 
 ---
 
