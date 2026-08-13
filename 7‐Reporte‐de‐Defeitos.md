@@ -1,99 +1,38 @@
-# Reporte de Defeitos
+# Defeito
 
-**Baseado na ISO/IEC/IEEE 29119-3:2021 — Test Documentation e em práticas de gestão de defeitos.**
+**Baseado na ISO-29119-3 e em ferramentas de gestão de defeitos.**
 
 ## BUG-001 — Endpoint de usuários expõe passwordHash
 
-### Identificação
+| Campo | Informação |
+|---|---|
+| **ID** | BUG-001 |
+| **Título** | Endpoint de usuários expõe o campo sensível `passwordHash` |
+| **Testador** | Leonardo Nascimento |
+| **Data e Hora** | 10 de agosto de 2026 — horário não registrado |
+| **Resultado Esperado** | O endpoint `GET /api/users` deve retornar somente os dados necessários dos usuários, sem expor `passwordHash`. |
+| **Resultado Atual** | A requisição retorna HTTP 200 e apresenta o campo `passwordHash` dentro dos itens da resposta paginada. |
+| **Evidências** | Evidência obtida no Swagger UI e no Postman. Os arquivos públicos devem estar sanitizados, sem token, senha ou hash completo. |
+| **Prioridade** | Alta — o defeito deve ser analisado antes de uma eventual utilização produtiva da API. |
+| **Severidade** | S2 — Alta. O retorno de informação sensível gera risco de segurança. |
+| **Informações sobre o Software** | QA Review AI API; ambiente local; API executada na porta 3000; branch `main`; endpoint `GET /api/users`. |
+| **Rastreabilidade** | Requisito RF-004 — Gerenciamento de usuários; caso de teste CT-USER-001 — Consulta paginada de usuários. |
+| **Status** | Aberto |
 
-- ID: BUG-001
-- Título: Endpoint de usuários expõe o campo sensível `passwordHash`
-- Testador: Leonardo Nascimento
-- Data e hora da identificação: 10 de agosto de 2026 — horário da execução a registrar
-- Status: Aberto
-- Ambiente: Local
-- Versão ou referência do software: branch `main`
-- Endpoint: `GET /api/users`
-- Caso de teste relacionado: `CT-USER-001 — Consulta de usuários autenticada`
+## Passos para reproduzir
 
-### Pré-condições
-
-- API em execução;
-- usuário administrador disponível;
-- autenticação realizada com sucesso;
-- token JWT válido;
-- acesso ao Swagger UI ou Postman.
-
-### Passos para reproduzir
-
-1. Executar `POST /api/auth/login` com credenciais válidas de administrador.
-2. Autorizar o Swagger ou o Postman com o token recebido.
-3. Executar `GET /api/users`.
-4. Informar `page=1` e `limit=10`, quando aplicável.
+1. Iniciar a API no ambiente local.
+2. Executar `POST /api/auth/login` com credenciais válidas de administrador.
+3. Autorizar o Swagger ou o Postman com o token JWT recebido.
+4. Executar `GET /api/users`.
 5. Verificar os campos retornados dentro de `items`.
 
-### Resultado esperado
+## Impacto
 
-A resposta deve apresentar somente os dados necessários para a consulta dos usuários, como:
+O campo `passwordHash` não é necessário para o consumidor da API. Sua exposição aumenta o risco de vazamento de informações relacionadas às credenciais dos usuários.
 
-- `id`;
-- `name`;
-- `email`;
-- `role`;
-- `createdAt`;
-- `updatedAt`.
+## Observação
 
-O campo `passwordHash` não deve ser retornado ao cliente da API.
+O defeito permanece aberto para acompanhamento. Após uma eventual correção, o caso `CT-USER-001` deverá ser executado novamente para confirmar que o campo `passwordHash` não é mais retornado.
 
-### Resultado atual
-
-A requisição retorna HTTP 200 e apresenta usuários dentro de uma resposta paginada.
-
-Entretanto, cada item também contém o campo sensível `passwordHash`.
-
-### Evidência
-
-A evidência foi obtida durante a execução manual de `GET /api/users` no Swagger UI e no Postman.
-
-A evidência pública deve estar sanitizada e não pode apresentar:
-
-- token JWT;
-- senha;
-- hash completo;
-- dados pessoais desnecessários.
-
-Referência da evidência:
-
-[Consulta de usuários — evidência sanitizada](https://github.com/leonardohnascimento90/qa-review-ai-api/tree/main/qa/evidence)
-
-### Impacto
-
-A exposição do `passwordHash` aumenta o risco de vazamento de informações relacionadas às credenciais dos usuários.
-
-Mesmo sendo um valor criptografado, esse campo não é necessário para o consumidor da API e deve permanecer restrito ao processamento interno do servidor.
-
-### Severidade
-
-S2 — Alta
-
-Justificativa: o defeito expõe uma informação sensível em uma resposta HTTP, gerando risco de segurança e violando o princípio de minimização de dados retornados.
-
-### Prioridade
-
-Alta
-
-Justificativa: o defeito deve ser analisado e corrigido antes de uma eventual disponibilização pública ou utilização produtiva da API.
-
-### Rastreabilidade
-
-- Requisito relacionado: RF-004 — Gerenciamento de usuários;
-- Regra relacionada: dados sensíveis não devem ser expostos nas respostas;
-- Caso de teste: CT-USER-001;
-- Wiki relacionada: Plano de Testes;
-- Projeto relacionado: QA Review AI — Plano de Testes.
-
-### Observações
-
-O defeito permanece aberto para acompanhamento.
-
-A correção não faz parte desta rodada de documentação. Após eventual correção, o caso de teste deverá ser executado novamente para confirmar que o campo `passwordHash` não é mais retornado.
+Tokens, senhas e hashes completos não devem ser publicados na documentação ou nas evidências.
