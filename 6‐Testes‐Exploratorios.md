@@ -165,3 +165,72 @@ A registrar.
 &nbsp;&nbsp;&nbsp;&nbsp;**2.** O campo `passwordHash` também é retornado por outras funcionalidades da API?
 
 &nbsp;&nbsp;&nbsp;&nbsp;**3.** O cadastro de usuários possui validações para impedir dados obrigatórios ausentes ou inválidos?
+
+---
+
+## Sessão EXP-003 — Criação e consulta de análises de bugs
+
+*Inspirado no artigo de John Bach sobre Session-Based Test Management (2001).*
+
+<table>
+  <thead>
+    <tr>
+      <th>Data e Hora do Início</th>
+      <th>Nome do Testador</th>
+      <th>Módulo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A registrar</td>
+      <td>Leonardo Nascimento</td>
+      <td>Análises de bugs</td>
+    </tr>
+  </tbody>
+</table>
+
+**Test Charter:**
+
+Explore a criação e a consulta de análises de relatos de bugs pelo Postman.
+
+Com a collection QA Review AI e a API em ambiente local, utilizando as requisições `POST /api/bug-reviews`, `GET /api/bug-reviews` e `GET /api/bug-reviews/{id}`.
+
+Para descobrir se os dados recebidos são processados corretamente e se as análises podem ser criadas, consultadas em lista e recuperadas individualmente.
+
+**Tamanho da Sessão:**
+
+A registrar.
+
+**Notas\*:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;1. (I) A criação de uma análise de bug retornou HTTP 201.
+
+&nbsp;&nbsp;&nbsp;&nbsp;2. (I) A resposta da criação apresentou os dados da análise gerada pela API.
+
+&nbsp;&nbsp;&nbsp;&nbsp;3. (I) A consulta de análises retornou HTTP 200.
+
+&nbsp;&nbsp;&nbsp;&nbsp;4. (I) A consulta de análises retornou registros armazenados pela API.
+
+&nbsp;&nbsp;&nbsp;&nbsp;5. (I) A consulta de uma análise por identificador retornou HTTP 200.
+
+&nbsp;&nbsp;&nbsp;&nbsp;6. (I) A análise correspondente ao identificador informado foi retornada.
+
+&nbsp;&nbsp;&nbsp;&nbsp;7. (R) É necessário validar se os campos obrigatórios são corretamente tratados quando estão ausentes.
+
+&nbsp;&nbsp;&nbsp;&nbsp;8. (R) É necessário verificar se a severidade sugerida permanece coerente em diferentes combinações de impacto e risco.
+
+(*) Podem ser (I)nformações ou (R)iscos.
+
+**Defeitos:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;**1.** Nenhum defeito foi registrado nesta sessão.
+
+**Perguntas:**
+
+&nbsp;&nbsp;&nbsp;&nbsp;**1.** Quais campos são obrigatórios para criar uma análise de bug?
+
+&nbsp;&nbsp;&nbsp;&nbsp;**2.** O que acontece quando a requisição contém somente o campo `description`?
+
+&nbsp;&nbsp;&nbsp;&nbsp;**3.** A severidade sugerida permanece coerente quando existem múltiplos fatores de risco?
+
+&nbsp;&nbsp;&nbsp;&nbsp;**4.** Qual resposta é retornada para um identificador de análise inexistente?
