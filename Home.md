@@ -73,12 +73,12 @@ O front-end complementar não faz parte do escopo desta entrega.
 
 ### Produto
 
-- [Requisitos e Regras de Negócio](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/1%E2%80%90Requisitos%E2%80%90e%E2%80%90Regras%E2%80%90de%E2%80%90Negocio)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/1%E2%80%90Requisitos%E2%80%90e%E2%80%90Regras%E2%80%90de%E2%80%90Negocio)
-- [Arquitetura e Contrato da API](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2%E2%80%90Arquitetura%E2%80%90e%E2%80%90Contrato%E2%80%90da%E2%80%90API)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2%E2%80%90Arquitetura%E2%80%90e%E2%80%90Contrato%E2%80%90da%E2%80%90API)
+- [Requisitos e Regras de Negócio](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/1%E2%80%90Requisitos%E2%80%90e%E2%80%90Regras%E2%80%90de%E2%80%90Negocio)
+- [[Arquitetura e Contrato da API](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2%E2%80%90Arquitetura%E2%80%90e%E2%80%90Contrato%E2%80%90da%E2%80%90API)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2%E2%80%90Arquitetura%E2%80%90e%E2%80%90Contrato%E2%80%90da%E2%80%90API)
 
 ### Planejamento de testes
 
-- [[Estratégia de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/3%E2%80%90Estrategia%E2%80%90de%E2%80%90Teste)]
+- [[Estratégia de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/3%E2%80%90Estrategia%E2%80%90de%E2%80%90Teste)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/3%E2%80%90Estrategia%E2%80%90de%E2%80%90Teste)
 - [[Plano de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/4%E2%80%90Plano%E2%80%90de%E2%80%90Teste)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/4%E2%80%90Plano%E2%80%90de%E2%80%90Teste)
 - [[Casos de Teste](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/5%E2%80%90Casos%E2%80%90de%E2%80%90Teste)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/5%E2%80%90Casos%E2%80%90de%E2%80%90Teste)
 
