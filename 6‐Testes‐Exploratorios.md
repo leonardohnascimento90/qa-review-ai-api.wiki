@@ -96,14 +96,14 @@ A registrar.
 
 **Defeitos:**
 
-**1.** O endpoint `GET /api/users` retorna o campo `passwordHash` nos itens da resposta.
+&nbsp;&nbsp;&nbsp;&nbsp;**1.** O endpoint `GET /api/users` retorna o campo `passwordHash` nos itens da resposta.
 
-Esse comportamento foi registrado como BUG-001, com severidade S2 — Alta e status Aberto.
+&nbsp;&nbsp;&nbsp;&nbsp;Esse comportamento foi registrado como BUG-001, com severidade S2 — Alta e status Aberto.
 
 **Perguntas:**
 
-**1.** A resposta de `GET /api/users` deveria retornar somente os campos necessários para consulta?
+&nbsp;&nbsp;&nbsp;&nbsp;**1.** A resposta de `GET /api/users` deveria retornar somente os campos necessários para consulta?
 
-**2.** O campo `passwordHash` também é retornado por outras funcionalidades da API?
+&nbsp;&nbsp;&nbsp;&nbsp;**2.** O campo `passwordHash` também é retornado por outras funcionalidades da API?
 
-**3.** O cadastro de usuários possui validações para impedir dados obrigatórios ausentes ou inválidos?
+&nbsp;&nbsp;&nbsp;&nbsp;**3.** O cadastro de usuários possui validações para impedir dados obrigatórios ausentes ou inválidos?
