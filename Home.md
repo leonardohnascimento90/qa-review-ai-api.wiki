@@ -74,26 +74,26 @@ O front-end complementar não faz parte do escopo desta entrega.
 ### Produto
 
 - [Requisitos e Regras de Negócio](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/1%E2%80%90Requisitos%E2%80%90e%E2%80%90Regras%E2%80%90de%E2%80%90Negocio)
-- [[Arquitetura e Contrato da API](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2%E2%80%90Arquitetura%E2%80%90e%E2%80%90Contrato%E2%80%90da%E2%80%90API)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2%E2%80%90Arquitetura%E2%80%90e%E2%80%90Contrato%E2%80%90da%E2%80%90API)
+- [Arquitetura e Contrato da API](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/2%E2%80%90Arquitetura%E2%80%90e%E2%80%90Contrato%E2%80%90da%E2%80%90API)
 
 ### Planejamento de testes
 
-- [[Estratégia de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/3%E2%80%90Estrategia%E2%80%90de%E2%80%90Teste)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/3%E2%80%90Estrategia%E2%80%90de%E2%80%90Teste)
-- [[Plano de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/4%E2%80%90Plano%E2%80%90de%E2%80%90Teste)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/4%E2%80%90Plano%E2%80%90de%E2%80%90Teste)
-- [[Casos de Teste](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/5%E2%80%90Casos%E2%80%90de%E2%80%90Teste)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/5%E2%80%90Casos%E2%80%90de%E2%80%90Teste)
+- [Estratégia de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/3%E2%80%90Estrategia%E2%80%90de%E2%80%90Teste)
+- [Plano de Testes](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/4%E2%80%90Plano%E2%80%90de%E2%80%90Teste)
+- [Casos de Teste](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/5%E2%80%90Casos%E2%80%90de%E2%80%90Teste)
 
 ### Execução e resultados
 
-- [[Testes Exploratórios](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/6%E2%80%90Testes%E2%80%90Exploratorios)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/6%E2%80%90Testes%E2%80%90Exploratorios)
-- [[Reporte de Defeitos](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/7%E2%80%90Reporte%E2%80%90de%E2%80%90Defeitos)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/7%E2%80%90Reporte%E2%80%90de%E2%80%90Defeitos)
-- [[Relatório de Execução](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/8%E2%80%90Relatorio%E2%80%90de%E2%80%90Execucao)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/8%E2%80%90Relatorio%E2%80%90de%E2%80%90Execucao)
-- [[Automação e Performance](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/9%E2%80%90Automacao%E2%80%90e%E2%80%90Performance)](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/9%E2%80%90Automacao%E2%80%90e%E2%80%90Performance)
+- [Testes Exploratórios](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/6%E2%80%90Testes%E2%80%90Exploratorios)
+- [Reporte de Defeitos](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/7%E2%80%90Reporte%E2%80%90de%E2%80%90Defeitos)
+- [Relatório de Execução](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/8%E2%80%90Relatorio%E2%80%90de%E2%80%90Execucao)
+- [Automação e Performance](https://github.com/leonardohnascimento90/qa-review-ai-api/wiki/9%E2%80%90Automacao%E2%80%90e%E2%80%90Performance)
 
 ## Links
 
-- [[Repositório da API](https://github.com/leonardohnascimento90/qa-review-ai-api)](https://github.com/leonardohnascimento90/qa-review-ai-api)
-- [[Documentação Swagger local](http://localhost:3000/api/docs)](http://localhost:3000/api/docs)
-- [[GitHub Projects](https://github.com/leonardohnascimento90/qa-review-ai-api/projects)](https://github.com/leonardohnascimento90/qa-review-ai-api/projects)
+- [Repositório da API](https://github.com/leonardohnascimento90/qa-review-ai-api)
+- [Documentação Swagger local](http://localhost:3000/api/docs)
+- [GitHub Projects](https://github.com/leonardohnascimento90/qa-review-ai-api/projects)
 
 ## Observações
 
