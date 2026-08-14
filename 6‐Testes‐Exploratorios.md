@@ -30,7 +30,7 @@ As observações das sessões utilizam:
 - `(D)` Defeito encontrado;
 - `(P)` Pergunta gerada durante a exploração.
 
-## 3. Sessões planejadas
+## 3. Relatório de Sessões
 
 ### Sessão EXP-001 — Autenticação e autorização
 
