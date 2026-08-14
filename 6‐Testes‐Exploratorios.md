@@ -117,7 +117,7 @@ Cerca de 30 minutos.
   </thead>
   <tbody>
     <tr>
-      <td>A registrar</td>
+      <td>10 de agosto de 2026, aproximadamente 21:10</td>
       <td>Leonardo Nascimento</td>
       <td>Usuários — consulta e cadastro</td>
     </tr>
@@ -134,7 +134,7 @@ Para descobrir se os dados dos usuários são validados corretamente, se a consu
 
 **Tamanho da Sessão:**
 
-A registrar.
+Cerca de 30 minutos.
 
 **Notas\*:**
 
@@ -182,7 +182,7 @@ A registrar.
   </thead>
   <tbody>
     <tr>
-      <td>A registrar</td>
+      <td>10 de agosto de 2026, aproximadamente 21:45</td>
       <td>Leonardo Nascimento</td>
       <td>Análises de bugs</td>
     </tr>
@@ -199,7 +199,7 @@ Para descobrir se os dados recebidos são processados corretamente e se as anál
 
 **Tamanho da Sessão:**
 
-A registrar.
+Cerca de 30 minutos.
 
 **Notas\*:**
 
